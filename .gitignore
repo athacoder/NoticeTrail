@@ -11,6 +11,13 @@ dist/
 .mypy_cache/
 .ruff_cache/
 
+# Raw policy pages are copyrighted; they stay in the private local store
+data/raw/
+# Third-party corpora: research-use licences, not redistributed
+data/external/
+# Run logs
+data/*.log
+
 # Local database: rebuilt from the collected pages
 *.db
 *.db-wal

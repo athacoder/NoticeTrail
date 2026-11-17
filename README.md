@@ -7,16 +7,54 @@ one says, field by field, with the sentence it came from.
 
 It records what policies say. It does not judge whether an app complies with the law.
 
-**Status:** early development. Nothing is collected or published yet.
+**Status:** early development. Collection, parsing, extraction and the before/after
+comparison run locally; the extractor's accuracy is not measured yet, so no number from it
+is published.
+
+## How it works
+
+1. `collect` fetches each app's policy (robots.txt honoured, 10 s between requests to a
+   host, an identifying user agent) and stores the raw bytes under their SHA-256.
+   Pages that render with JavaScript are fetched again in headless Chromium.
+   `collect --wayback` takes the Internet Archive capture closest to 1 October 2025,
+   before the Rules were notified.
+2. `parse` turns pages into normalised text, a version hash that ignores volatile lines
+   ("Last updated…"), and sections.
+3. `extract` asks a local model (Ollama) for 14 observable fields per section. Every
+   positive value must quote a sentence that a program then finds in the section; a quote
+   that is not there does not count. Results are cached by section hash.
+4. `compare` sets the pre-Rules copies against the live ones on the same apps: shares with
+   Wilson intervals, exact McNemar tests on the apps that added or dropped a field, and
+   Benjamini–Hochberg across fields. Once the extractor's error rates are measured on
+   hand-labelled policies, shares are also corrected for them (Rogan–Gladen, bootstrap).
+5. `bench-opp115` scores the section classifier against OPP-115's expert labels;
+   `label` collects human labels for the DPDP fields and scores the extractor on them.
+
+## Measured so far
+
+- Section classifier (OPP-115's ten categories, gemma3:4b zero-shot, run locally):
+  macro F1 0.657 (95% interval 0.637–0.679, bootstrap over policies) on 100 held-out
+  policies, scored once after the prompt was chosen on 15 separate ones. Published
+  OPP-115 results use trained models and other setups, so this is not a like-for-like
+  comparison.
+- The DPDP fields have no measured accuracy yet: that needs the hand labels.
 
 ## Install
 
 ```bash
-pip install -e ".[dev]"
-noticetrail --version
+pip install -e ".[dev,browser]"
+python -m playwright install chromium
+noticetrail --help
 ```
 
-Requires Python 3.12 or newer.
+Requires Python 3.12 or newer, and [Ollama](https://ollama.com) with `gemma3:4b` for
+extraction. Tests use a mock model and recorded responses; they never touch the network.
+
+## Data
+
+Raw policy texts stay local: they are the companies' copyrighted text. The panel
+(`data/registry/apps.csv`) and its selection rule are in the repository. OPP-115 is used
+for evaluation under its research licence and is not redistributed.
 
 ## Licence
 

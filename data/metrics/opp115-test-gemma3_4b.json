@@ -1,0 +1,81 @@
+{
+  "split": "test",
+  "model": "gemma3:4b",
+  "fingerprint": "be3119514fa12c76",
+  "threshold": "0.75",
+  "segments": 3185,
+  "failed_calls": 0,
+  "macro_f1": 0.6571946045126185,
+  "per_category": [
+    {
+      "category": "First Party Collection/Use",
+      "support": 1291,
+      "precision": 0.6744652406417112,
+      "recall": 0.7815646785437645,
+      "f1": 0.7240760674560458
+    },
+    {
+      "category": "Third Party Sharing/Collection",
+      "support": 969,
+      "precision": 0.4254937163375224,
+      "recall": 0.978328173374613,
+      "f1": 0.5930559899906163
+    },
+    {
+      "category": "User Choice/Control",
+      "support": 510,
+      "precision": 0.4456641053787047,
+      "recall": 0.796078431372549,
+      "f1": 0.5714285714285715
+    },
+    {
+      "category": "User Access, Edit and Deletion",
+      "support": 191,
+      "precision": 0.6910112359550562,
+      "recall": 0.643979057591623,
+      "f1": 0.6666666666666666
+    },
+    {
+      "category": "Data Retention",
+      "support": 134,
+      "precision": 0.5,
+      "recall": 0.5895522388059702,
+      "f1": 0.541095890410959
+    },
+    {
+      "category": "Data Security",
+      "support": 301,
+      "precision": 0.7979274611398963,
+      "recall": 0.5116279069767442,
+      "f1": 0.6234817813765182
+    },
+    {
+      "category": "Policy Change",
+      "support": 162,
+      "precision": 0.72,
+      "recall": 0.6666666666666666,
+      "f1": 0.6923076923076923
+    },
+    {
+      "category": "Do Not Track",
+      "support": 27,
+      "precision": 0.6190476190476191,
+      "recall": 0.9629629629629629,
+      "f1": 0.7536231884057971
+    },
+    {
+      "category": "International and Specific Audiences",
+      "support": 289,
+      "precision": 0.7287581699346405,
+      "recall": 0.7716262975778547,
+      "f1": 0.749579831932773
+    },
+    {
+      "category": "Other",
+      "support": 1477,
+      "precision": 0.6231003039513677,
+      "recall": 0.6939742721733243,
+      "f1": 0.6566303651505445
+    }
+  ]
+}
