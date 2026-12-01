@@ -9,6 +9,11 @@
 # would then end the script. Exit codes are checked instead.
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
+# Packaged (MSIX) apps that run the install redirect writes under AppData\Local to a private
+# store Task Scheduler cannot see, so browsers live outside AppData when this folder exists:
+#   $env:PLAYWRIGHT_BROWSERS_PATH = "$env:USERPROFILE\.ms-playwright"; python -m playwright install chromium
+$browsers = Join-Path $env:USERPROFILE ".ms-playwright"
+if (Test-Path $browsers) { $env:PLAYWRIGHT_BROWSERS_PATH = $browsers }
 $exe = Join-Path $root ".venv\Scripts\noticetrail.exe"
 $log = Join-Path $root ("data\weekly-" + (Get-Date -Format "yyyy-MM-dd") + ".log")
 
