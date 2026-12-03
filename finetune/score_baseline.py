@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sqlite3
 
-from common import RUNS, ROOT, ZIP, load_splits, macro_f1, per_category_f1, policy_bootstrap, segments
+from common import RUNS, ROOT, ZIP, load_splits, segments, summary
 
 from noticetrail import opp115
 from noticetrail.categorize import text_hash
@@ -39,20 +39,8 @@ def main() -> None:
         missing = [s for s in segs if text_hash(s.text) not in cache]
         if missing:
             raise SystemExit(f"{len(missing)} segments have no cached label; refusing to call the model")
-        gold = [s.labels for s in segs]
-        pred = [cache[text_hash(s.text)] for s in segs]
-        policy_of = [s.policy for s in segs]
-        lo, hi = policy_bootstrap(policy_of, gold, pred)
-        keep = [c for c in opp115.CATEGORIES if c != "Do Not Track"]
-        per = per_category_f1(gold, pred)
-        return {
-            "policies": len(ids),
-            "segments": len(segs),
-            "macro_f1": round(macro_f1(gold, pred), 4),
-            "ci95": [round(lo, 4), round(hi, 4)],
-            "macro_f1_without_do_not_track": round(sum(per[c] for c in keep) / len(keep), 4),
-            "per_category_f1": {c: round(v, 4) for c, v in per.items()},
-        }
+        return summary([s.policy for s in segs], [s.labels for s in segs],
+                       [cache[text_hash(s.text)] for s in segs])
 
     full = evaluate(splits["train"] + splits["test"])
     if abs(full["macro_f1"] - recorded["macro_f1"]) > 1e-4:

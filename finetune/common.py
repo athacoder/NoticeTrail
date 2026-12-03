@@ -78,3 +78,29 @@ def policy_bootstrap(
     stats = _macro_from_totals(totals)
     lo, hi = np.percentile(stats, [2.5, 97.5])
     return float(lo), float(hi)
+
+
+def to_sets(probs: np.ndarray, threshold: float) -> list[frozenset[str]]:
+    return [frozenset(c for c, p in zip(CATEGORIES, row) if p >= threshold) for row in probs]
+
+
+def best_threshold(gold: list[frozenset[str]], probs: np.ndarray) -> tuple[float, float]:
+    """One global threshold, chosen on dev: (threshold, dev macro F1)."""
+    grid = [round(float(t), 2) for t in np.arange(0.05, 0.96, 0.05)]
+    scores = [macro_f1(gold, to_sets(probs, t)) for t in grid]
+    i = int(np.argmax(scores))
+    return grid[i], scores[i]
+
+
+def summary(policy_of: list[str], gold: list[frozenset[str]], pred: list[frozenset[str]]) -> dict:
+    lo, hi = policy_bootstrap(policy_of, gold, pred)
+    per = per_category_f1(gold, pred)
+    keep = [c for c in CATEGORIES if c != "Do Not Track"]
+    return {
+        "policies": len(set(policy_of)),
+        "segments": len(gold),
+        "macro_f1": round(macro_f1(gold, pred), 4),
+        "ci95": [round(lo, 4), round(hi, 4)],
+        "macro_f1_without_do_not_track": round(sum(per[c] for c in keep) / len(keep), 4),
+        "per_category_f1": {c: round(v, 4) for c, v in per.items()},
+    }

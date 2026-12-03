@@ -1,0 +1,67 @@
+{
+  "method": "TF-IDF (1-2 grams) + one-vs-rest logistic regression",
+  "chosen_on_dev": {
+    "C": 8.0,
+    "threshold": 0.4,
+    "dev_macro_f1": 0.7176
+  },
+  "dev_search": [
+    {
+      "C": 0.25,
+      "threshold": 0.5,
+      "dev_macro_f1": 0.7008
+    },
+    {
+      "C": 0.5,
+      "threshold": 0.5,
+      "dev_macro_f1": 0.7056
+    },
+    {
+      "C": 1.0,
+      "threshold": 0.5,
+      "dev_macro_f1": 0.7045
+    },
+    {
+      "C": 2.0,
+      "threshold": 0.45,
+      "dev_macro_f1": 0.7126
+    },
+    {
+      "C": 4.0,
+      "threshold": 0.45,
+      "dev_macro_f1": 0.7129
+    },
+    {
+      "C": 8.0,
+      "threshold": 0.4,
+      "dev_macro_f1": 0.7176
+    },
+    {
+      "C": 16.0,
+      "threshold": 0.3,
+      "dev_macro_f1": 0.7151
+    }
+  ],
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.7358,
+    "ci95": [
+      0.7109,
+      0.7576
+    ],
+    "macro_f1_without_do_not_track": 0.7287,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.7832,
+      "Third Party Sharing/Collection": 0.804,
+      "User Choice/Control": 0.6856,
+      "User Access, Edit and Deletion": 0.7123,
+      "Data Retention": 0.4783,
+      "Data Security": 0.7337,
+      "Policy Change": 0.7778,
+      "Do Not Track": 0.8,
+      "International and Specific Audiences": 0.8675,
+      "Other": 0.7158
+    }
+  }
+}

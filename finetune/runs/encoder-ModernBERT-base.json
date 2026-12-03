@@ -1,0 +1,74 @@
+{
+  "method": "answerdotai/ModernBERT-base, full fine-tune",
+  "settings": {
+    "seed": 0,
+    "epochs": 5,
+    "batch": 16,
+    "lr": 5e-05,
+    "max_len": 512
+  },
+  "chosen_on_dev": {
+    "epoch": 5,
+    "train_loss": 0.0124,
+    "threshold": 0.25,
+    "dev_macro_f1": 0.756
+  },
+  "dev_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3199,
+      "threshold": 0.1,
+      "dev_macro_f1": 0.6183
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1523,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.6984
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0754,
+      "threshold": 0.4,
+      "dev_macro_f1": 0.756
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0313,
+      "threshold": 0.25,
+      "dev_macro_f1": 0.7433
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0124,
+      "threshold": 0.25,
+      "dev_macro_f1": 0.756
+    }
+  ],
+  "train_minutes": 8.6,
+  "peak_gpu_gb": 4.58,
+  "test_ms_per_segment": 8.4,
+  "segments_truncated": 0,
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.7788,
+    "ci95": [
+      0.7502,
+      0.8006
+    ],
+    "macro_f1_without_do_not_track": 0.7764,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.8413,
+      "Third Party Sharing/Collection": 0.8614,
+      "User Choice/Control": 0.72,
+      "User Access, Edit and Deletion": 0.7484,
+      "Data Retention": 0.6476,
+      "Data Security": 0.7435,
+      "Policy Change": 0.7778,
+      "Do Not Track": 0.8,
+      "International and Specific Audiences": 0.8966,
+      "Other": 0.7514
+    }
+  }
+}
