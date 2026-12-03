@@ -11,6 +11,29 @@ finetune/.venv/Scripts/python -m pip install torch --index-url https://download.
 finetune/.venv/Scripts/python -m pip install -r finetune/requirements.txt -e .
 ```
 
+## Split and baseline (3 December 2026)
+
+`make_split.py` froze the split before any training (seed 20261203, `splits.json`): the
+15 OPP-115 dev policies keep their role (choices of prompts, thresholds, hyper-parameters),
+and the 100 policies that were the prompted baseline's test set become 65 for training and
+35 held out.
+
+| Part | Policies | Segments |
+|---|---|---|
+| dev | 15 | 607 |
+| train | 65 | 2,083 |
+| test | 35 | 1,102 |
+
+`score_baseline.py` scores the prompted gemma3:4b classifier from its cached labels (no new
+model calls). It first re-derives the published 100-policy score (0.657) as a check.
+
+| Method | Test macro F1 (35 policies) | 95% interval | Without Do Not Track |
+|---|---|---|---|
+| gemma3:4b, prompted | 0.663 | 0.623–0.693 | 0.646 |
+
+Intervals resample policies. Do Not Track has only 12 test segments, so the macro F1 is also
+reported without it.
+
 ## Stack check (3 December 2026)
 
 `smoke_qlora.py` trains QLoRA adapters (4-bit NF4 base, LoRA rank 16 on every

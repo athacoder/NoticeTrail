@@ -1,0 +1,34 @@
+{
+  "method": "gemma3:4b zero-shot (cached)",
+  "fingerprint": "be3119514fa12c76",
+  "check_100_policies": {
+    "segments": 3185,
+    "macro_f1": 0.6572,
+    "ci95": [
+      0.636,
+      0.6778
+    ]
+  },
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.6629,
+    "ci95": [
+      0.6225,
+      0.6927
+    ],
+    "macro_f1_without_do_not_track": 0.6461,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.7153,
+      "Third Party Sharing/Collection": 0.5789,
+      "User Choice/Control": 0.5667,
+      "User Access, Edit and Deletion": 0.6712,
+      "Data Retention": 0.5968,
+      "Data Security": 0.6358,
+      "Policy Change": 0.6726,
+      "Do Not Track": 0.8148,
+      "International and Specific Audiences": 0.7282,
+      "Other": 0.6489
+    }
+  }
+}
