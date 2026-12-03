@@ -1,0 +1,16 @@
+{
+  "model": "Qwen/Qwen2.5-3B",
+  "steps": 30,
+  "batch": 4,
+  "max_len": 512,
+  "dev_segments": 607,
+  "trainable_params": 29954048,
+  "seconds": 53.3,
+  "steps_per_s": 0.563,
+  "peak_allocated_gb": 3.53,
+  "peak_reserved_gb": 3.85,
+  "loss_first10": 0.8812,
+  "loss_last10": 0.4151,
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU"
+}
