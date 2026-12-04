@@ -27,3 +27,6 @@ data/*.log
 .env
 .vscode/
 .idea/
+
+# Fine-tuned adapters: trained on OPP-115 labels, never published
+finetune/adapters/

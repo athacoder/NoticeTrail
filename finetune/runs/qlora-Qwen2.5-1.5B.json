@@ -1,0 +1,66 @@
+{
+  "method": "Qwen/Qwen2.5-1.5B, QLoRA (NF4, r 16, all projections) + classification head",
+  "settings": {
+    "seed": 0,
+    "epochs": 3,
+    "batch": 16,
+    "lr": 0.0002,
+    "max_len": 512
+  },
+  "trainable_params": 18480128,
+  "chosen_on_dev": {
+    "epoch": 3,
+    "train_loss": 0.0511,
+    "threshold": 0.35,
+    "dev_macro_f1": 0.7702,
+    "minutes": 32.7
+  },
+  "dev_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2888,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.7045,
+      "minutes": 14.4
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1227,
+      "threshold": 0.2,
+      "dev_macro_f1": 0.7431,
+      "minutes": 23.6
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0511,
+      "threshold": 0.35,
+      "dev_macro_f1": 0.7702,
+      "minutes": 32.7
+    }
+  ],
+  "train_minutes": 32.7,
+  "peak_gpu_gb": 2.52,
+  "test_ms_per_segment": 44.8,
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.7881,
+    "ci95": [
+      0.7546,
+      0.8122
+    ],
+    "macro_f1_without_do_not_track": 0.791,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.8606,
+      "Third Party Sharing/Collection": 0.8801,
+      "User Choice/Control": 0.6947,
+      "User Access, Edit and Deletion": 0.7413,
+      "Data Retention": 0.729,
+      "Data Security": 0.7897,
+      "Policy Change": 0.7547,
+      "Do Not Track": 0.7619,
+      "International and Specific Audiences": 0.9121,
+      "Other": 0.7571
+    }
+  }
+}

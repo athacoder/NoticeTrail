@@ -1,0 +1,67 @@
+{
+  "method": "Qwen/Qwen2.5-3B, QLoRA (NF4, r 16, all projections) + classification head",
+  "settings": {
+    "seed": 0,
+    "epochs": 3,
+    "batch": 16,
+    "lr": 0.0002,
+    "max_len": 512
+  },
+  "trainable_params": 29954048,
+  "chosen_on_dev": {
+    "epoch": 3,
+    "train_loss": 0.0456,
+    "threshold": 0.3,
+    "dev_macro_f1": 0.7641,
+    "minutes": 699.5
+  },
+  "dev_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3957,
+      "threshold": 0.35,
+      "dev_macro_f1": 0.7337,
+      "minutes": 16.3
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1223,
+      "threshold": 0.3,
+      "dev_macro_f1": 0.7534,
+      "minutes": 606.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0456,
+      "threshold": 0.3,
+      "dev_macro_f1": 0.7641,
+      "minutes": 699.5
+    }
+  ],
+  "train_minutes": 699.5,
+  "peak_gpu_gb": 3.99,
+  "test_ms_per_segment": 81.0,
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.8055,
+    "ci95": [
+      0.7781,
+      0.8248
+    ],
+    "macro_f1_without_do_not_track": 0.7887,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.8568,
+      "Third Party Sharing/Collection": 0.8899,
+      "User Choice/Control": 0.7072,
+      "User Access, Edit and Deletion": 0.7703,
+      "Data Retention": 0.6903,
+      "Data Security": 0.7958,
+      "Policy Change": 0.7706,
+      "Do Not Track": 0.9565,
+      "International and Specific Audiences": 0.8696,
+      "Other": 0.7477
+    }
+  },
+  "train_minutes_note": "Wall clock includes laptop sleep during epochs 2 and 3; epoch 1 (no sleep) took 16.3 min, so about 49 min awake for 3 epochs."
+}
