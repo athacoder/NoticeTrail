@@ -1,0 +1,129 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "onnxruntime": "1.32.0",
+    "torch": "2.14.1+cu130"
+  },
+  "gemma3_4b_cached": {
+    "ms_per_section_mean": 1804.8,
+    "ms_per_section_median": 1805.0,
+    "note": "Ollama, one call per section, from the original run's cache"
+  },
+  "runs": [
+    {
+      "method": "ModernBERT-base, PyTorch bf16, GPU",
+      "threshold": 0.25,
+      "ms_per_section": 19.8,
+      "peak_gpu_gb": 0.81,
+      "disk_mb": 574.2,
+      "test": {
+        "policies": 35,
+        "segments": 1102,
+        "macro_f1": 0.7838,
+        "ci95": [
+          0.7604,
+          0.8033
+        ],
+        "macro_f1_without_do_not_track": 0.7756,
+        "per_category_f1": {
+          "First Party Collection/Use": 0.8375,
+          "Third Party Sharing/Collection": 0.8606,
+          "User Choice/Control": 0.7089,
+          "User Access, Edit and Deletion": 0.7389,
+          "Data Retention": 0.6792,
+          "Data Security": 0.7225,
+          "Policy Change": 0.7925,
+          "Do Not Track": 0.8571,
+          "International and Specific Audiences": 0.8876,
+          "Other": 0.7531
+        }
+      }
+    },
+    {
+      "method": "ModernBERT-base, ONNX fp32, CPU",
+      "threshold": 0.25,
+      "ms_per_section": 42.9,
+      "disk_mb": 572.7,
+      "test": {
+        "policies": 35,
+        "segments": 1102,
+        "macro_f1": 0.7816,
+        "ci95": [
+          0.758,
+          0.8013
+        ],
+        "macro_f1_without_do_not_track": 0.7732,
+        "per_category_f1": {
+          "First Party Collection/Use": 0.8362,
+          "Third Party Sharing/Collection": 0.8606,
+          "User Choice/Control": 0.7032,
+          "User Access, Edit and Deletion": 0.7342,
+          "Data Retention": 0.6667,
+          "Data Security": 0.7225,
+          "Policy Change": 0.7925,
+          "Do Not Track": 0.8571,
+          "International and Specific Audiences": 0.8876,
+          "Other": 0.7556
+        }
+      }
+    },
+    {
+      "method": "ModernBERT-base, ONNX int8, CPU",
+      "threshold": 0.25,
+      "ms_per_section": 23.7,
+      "disk_mb": 144.6,
+      "test": {
+        "policies": 35,
+        "segments": 1102,
+        "macro_f1": 0.7229,
+        "ci95": [
+          0.6887,
+          0.753
+        ],
+        "macro_f1_without_do_not_track": 0.7186,
+        "per_category_f1": {
+          "First Party Collection/Use": 0.7897,
+          "Third Party Sharing/Collection": 0.8283,
+          "User Choice/Control": 0.6628,
+          "User Access, Edit and Deletion": 0.7083,
+          "Data Retention": 0.5155,
+          "Data Security": 0.6737,
+          "Policy Change": 0.7521,
+          "Do Not Track": 0.7619,
+          "International and Specific Audiences": 0.8205,
+          "Other": 0.7161
+        }
+      }
+    },
+    {
+      "method": "Qwen2.5-1.5B QLoRA, NF4 + adapter, GPU",
+      "threshold": 0.35,
+      "ms_per_section": 88.7,
+      "peak_gpu_gb": 1.21,
+      "disk_mb": 70.6,
+      "test": {
+        "policies": 35,
+        "segments": 1102,
+        "macro_f1": 0.7925,
+        "ci95": [
+          0.7588,
+          0.816
+        ],
+        "macro_f1_without_do_not_track": 0.7917,
+        "per_category_f1": {
+          "First Party Collection/Use": 0.8616,
+          "Third Party Sharing/Collection": 0.8805,
+          "User Choice/Control": 0.6891,
+          "User Access, Edit and Deletion": 0.75,
+          "Data Retention": 0.729,
+          "Data Security": 0.7897,
+          "Policy Change": 0.7547,
+          "Do Not Track": 0.8,
+          "International and Specific Audiences": 0.913,
+          "Other": 0.7575
+        }
+      }
+    }
+  ]
+}

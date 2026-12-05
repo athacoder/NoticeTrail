@@ -54,8 +54,8 @@ chosen on the 15 dev policies; each was scored on the 35 test policies once.
 - The largest gain over the prompted model is Third Party Sharing/Collection (F1 0.86
   against 0.58). Do Not Track is the one category where the prompted model is level
   (0.81 against 0.80, on 12 segments). Every category is in `runs/`.
-- This was the bar the QLoRA decoders (Phase 3) had to clear. The trained encoder
-  weights were not saved; Phase 6 retrains with the same seed and checks the dev score.
+- This was the bar the QLoRA decoders (Phase 3) had to clear. These encoder weights were
+  not saved; Phase 6 retrained with the same seed (below).
 
 ## QLoRA decoders (4 December 2026)
 
@@ -84,6 +84,42 @@ epoch 1 took 16.3 min with no sleep.
 - The 1.5B model costs 5x the encoder's time per section for at most a 0.01 gain.
 - Adapters are saved in `adapters/` (git-ignored: trained on OPP-115 labels, and Qwen2.5-3B's
   licence bars publishing its derivatives).
+
+## Cost to run, and quantization (5 December 2026)
+
+`serve_eval.py` labels the 35 test policies one section at a time, as Noticetrail does,
+with each model's dev-chosen threshold. Latency includes tokenization. Same laptop:
+RTX 3050 6 GB Laptop GPU, Intel Core (family 6, model 183) CPU.
+
+The encoder was retrained with the same seed to keep its weights (`encoder.py --save`).
+GPU training is not bit-for-bit repeatable: the retrain reached dev 0.754 (first run
+0.756), chose the same epoch and threshold, and scored 0.784 on test (first run 0.779).
+The rows below use the retrained weights.
+
+| Model | Runs on | Test macro F1 | 95% interval | ms per section | Speed-up vs gemma3:4b | On disk |
+|---|---|---|---|---|---|---|
+| gemma3:4b, prompted | Ollama | 0.663 | 0.623–0.693 | 1,805 | 1x | 3.3 GB |
+| ModernBERT-base, PyTorch bf16 | GPU | 0.784 | 0.760–0.803 | 19.8 | 91x | 574 MB |
+| ModernBERT-base, ONNX fp32 | CPU | 0.782 | 0.758–0.801 | 42.9 | 42x | 573 MB |
+| ModernBERT-base, ONNX int8 (dynamic) | CPU | 0.723 | 0.689–0.753 | 23.7 | 76x | 145 MB |
+| Qwen2.5-1.5B QLoRA (NF4 base + adapter) | GPU | 0.793 | 0.759–0.816 | 88.7 | 20x | 71 MB adapter + base |
+
+gemma3:4b's latency is from its original run's cache (one Ollama call per section); no new
+calls were made.
+
+- ONNX fp32 on the CPU keeps the encoder's accuracy (0.782 against 0.784) and needs no GPU
+  at all, at 42x the prompted model's speed.
+- Dynamic int8 quantization costs the encoder 0.06 macro F1. It halves CPU latency and
+  shrinks the file 4x, but the loss is larger than the gap between any two fine-tuned
+  models. A better int8 recipe would have to be chosen on dev, not on these numbers.
+- The decoder is already 4-bit, so its quantization cost is inside the Phase 3 score. One
+  section at a time it scores 0.793 (0.788 in padded batches; the batches pad, and NF4
+  arithmetic is not exactly order-independent). Peak GPU memory 1.21 GB.
+- The planned GGUF export of the decoder was dropped: llama.cpp's converter supports
+  classification heads only for BERT-family models (and one Qwen3.5-based judge), not
+  `Qwen2ForSequenceClassification`, and Ollama has no classification output (checked
+  5 December 2026 against both repositories' code).
+- Exported ONNX files and the retrained weights are in `models/` (git-ignored).
 
 ## Stack check (3 December 2026)
 

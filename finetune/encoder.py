@@ -4,6 +4,7 @@ Trains on the 65 train policies. The epoch and one global threshold are chosen o
 dev policies; the 35 test policies are scored once, with the chosen epoch's weights.
 
     python finetune/encoder.py
+    python finetune/encoder.py --save finetune/models/ModernBERT-base   # retrain and keep weights
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import os
 
 os.environ.setdefault("USE_HUB_KERNELS", "NO")  # Hub kernels need Triton: no native Windows build
 
+import argparse
 import copy
 import json
 import random
@@ -35,6 +37,9 @@ MAX_LEN = 512
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--save", help="directory for the chosen epoch's weights (marks the run as a retrain)")
+    args = ap.parse_args()
     random.seed(SEED)
     torch.manual_seed(SEED)
     policies = opp115.load(ZIP)
@@ -96,6 +101,9 @@ def main() -> None:
     train_seconds = time.time() - start
 
     model.load_state_dict(best_state)
+    if args.save:
+        model.save_pretrained(args.save)
+        tok.save_pretrained(args.save)
     start = time.time()
     probs = predict(test)
     per_segment_ms = 1000 * (time.time() - start) / len(test)
@@ -113,7 +121,8 @@ def main() -> None:
                         to_sets(probs, best["threshold"])),
     }
     RUNS.mkdir(exist_ok=True)
-    (RUNS / "encoder-ModernBERT-base.json").write_text(json.dumps(result, indent=2))
+    suffix = "-retrain" if args.save else ""
+    (RUNS / f"encoder-ModernBERT-base{suffix}.json").write_text(json.dumps(result, indent=2))
     print(json.dumps({k: v for k, v in result.items() if k != "dev_history"}, indent=2))
 
 
