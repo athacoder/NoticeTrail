@@ -148,6 +148,36 @@ adjustment; a category that is significantly worse would block.
   case is a policy and the metric is a corpus-level macro F1, so the interval is a
   percentile bootstrap over paired policy draws; the verdict rule is Tripwire's.
 
+## Indian test set (Phase 5, in progress)
+
+Does the gain carry over to Indian policies, which none of the models saw? That needs
+human labels on Indian text, drawn before any model labels it.
+
+`indian_sample.py` drew the set once (seed 20261205, 5 December 2026): 30 policies from the
+live snapshot, one per policy group, across 12 sectors, no government apps, and 10
+paragraphs from each (300). Sixty of them (2 per policy) are marked for a second labeller.
+`indian/sample.csv` (ids only) is committed; the text stays local.
+
+The unit is a paragraph, not a Noticetrail section. Sections are cut for extraction
+(median 1,359 characters, a tenth near the 4,000 cap) and would overflow the classifiers'
+512-token input; OPP-115 segments are paragraphs (median 377). A block under 200
+characters joins the next, and one over 1,500 splits at sentence ends: the sample's median
+is 374 characters.
+
+To label (only the paragraph and the category definitions are shown, never a model's
+answer; the definitions are the prompted classifier's):
+
+```bash
+python finetune/label_indian.py next --labeller <initials>              # all 300; q to stop, resumes
+python finetune/label_indian.py next --labeller <other> --second        # second person, 60 items
+python finetune/label_indian.py fix --labeller <initials> --item <n>    # correct one label
+python finetune/label_indian.py agreement --first <initials> --second <other>
+```
+
+The first labeller's labels are the gold standard. Agreement is Cohen's kappa per category
+on the 60 shared items. Labels are frozen before any model is scored on the set. These 30
+apps are kept out of the distillation data (Phase 4).
+
 ## Stack check (3 December 2026)
 
 `smoke_qlora.py` trains QLoRA adapters (4-bit NF4 base, LoRA rank 16 on every

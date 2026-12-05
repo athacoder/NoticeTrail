@@ -31,3 +31,6 @@ data/*.log
 # Fine-tuned adapters and models: trained on OPP-115 labels, never published
 finetune/adapters/
 finetune/models/
+# Copyrighted policy text shown to labellers
+data/labels/text/
+finetune/indian/text.jsonl
