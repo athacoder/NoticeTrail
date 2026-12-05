@@ -21,9 +21,12 @@ import time
 
 import numpy as np
 import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer, get_linear_schedule_with_warmup
-
 from common import CATEGORIES, RUNS, ZIP, best_threshold, load_splits, segments, summary, to_sets
+from transformers import (
+    AutoModelForSequenceClassification,
+    AutoTokenizer,
+    get_linear_schedule_with_warmup,
+)
 
 from noticetrail import opp115
 
@@ -38,7 +41,9 @@ MAX_LEN = 512
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--save", help="directory for the chosen epoch's weights (marks the run as a retrain)")
+    ap.add_argument(
+        "--save", help="directory for the chosen epoch's weights (marks the run as a retrain)"
+    )
     args = ap.parse_args()
     random.seed(SEED)
     torch.manual_seed(SEED)
@@ -56,9 +61,16 @@ def main() -> None:
             random.shuffle(order)
         for i in range(0, len(order), BATCH):
             part = [segs[j] for j in order[i : i + BATCH]]
-            enc = tok([s.text for s in part], truncation=True, max_length=MAX_LEN,
-                      padding=True, return_tensors="pt").to("cuda")
-            y = torch.tensor([[float(c in s.labels) for c in CATEGORIES] for s in part], device="cuda")
+            enc = tok(
+                [s.text for s in part],
+                truncation=True,
+                max_length=MAX_LEN,
+                padding=True,
+                return_tensors="pt",
+            ).to("cuda")
+            y = torch.tensor(
+                [[float(c in s.labels) for c in CATEGORIES] for s in part], device="cuda"
+            )
             yield enc, y
 
     @torch.no_grad()
@@ -91,8 +103,12 @@ def main() -> None:
                 sched.step()
                 opt.zero_grad()
         threshold, f1 = best_threshold(dev_gold, predict(dev))
-        row = {"epoch": epoch, "train_loss": round(float(np.mean(losses)), 4),
-               "threshold": threshold, "dev_macro_f1": round(f1, 4)}
+        row = {
+            "epoch": epoch,
+            "train_loss": round(float(np.mean(losses)), 4),
+            "threshold": threshold,
+            "dev_macro_f1": round(f1, 4),
+        }
         history.append(row)
         print(row, flush=True)
         if best is None or f1 > best["dev_macro_f1"]:
@@ -110,15 +126,22 @@ def main() -> None:
     truncated = sum(len(tok(s.text)["input_ids"]) > MAX_LEN for s in train + dev + test)
     result = {
         "method": f"{MODEL}, full fine-tune",
-        "settings": {"seed": SEED, "epochs": EPOCHS, "batch": BATCH * ACCUM, "lr": LR, "max_len": MAX_LEN},
+        "settings": {
+            "seed": SEED,
+            "epochs": EPOCHS,
+            "batch": BATCH * ACCUM,
+            "lr": LR,
+            "max_len": MAX_LEN,
+        },
         "chosen_on_dev": best,
         "dev_history": history,
         "train_minutes": round(train_seconds / 60, 1),
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
         "test_ms_per_segment": round(per_segment_ms, 1),
         "segments_truncated": truncated,
-        "test": summary([s.policy for s in test], [s.labels for s in test],
-                        to_sets(probs, best["threshold"])),
+        "test": summary(
+            [s.policy for s in test], [s.labels for s in test], to_sets(probs, best["threshold"])
+        ),
     }
     RUNS.mkdir(exist_ok=True)
     suffix = "-retrain" if args.save else ""

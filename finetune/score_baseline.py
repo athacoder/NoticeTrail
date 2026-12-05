@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sqlite3
 
-from common import RUNS, ROOT, ZIP, load_splits, segments, summary
+from common import ROOT, RUNS, ZIP, load_splits, segments, summary
 
 from noticetrail import opp115
 from noticetrail.categorize import text_hash
@@ -27,7 +27,8 @@ def main() -> None:
     cache = {
         h: frozenset(json.loads(lab))
         for h, lab in conn.execute(
-            "SELECT text_hash, labels FROM category_label WHERE fingerprint = ? AND labels IS NOT NULL",
+            "SELECT text_hash, labels FROM category_label "
+            "WHERE fingerprint = ? AND labels IS NOT NULL",
             (recorded["fingerprint"],),
         )
     }
@@ -38,9 +39,14 @@ def main() -> None:
         segs = segments(policies, ids)
         missing = [s for s in segs if text_hash(s.text) not in cache]
         if missing:
-            raise SystemExit(f"{len(missing)} segments have no cached label; refusing to call the model")
-        return summary([s.policy for s in segs], [s.labels for s in segs],
-                       [cache[text_hash(s.text)] for s in segs])
+            raise SystemExit(
+                f"{len(missing)} segments have no cached label; refusing to call the model"
+            )
+        return summary(
+            [s.policy for s in segs],
+            [s.labels for s in segs],
+            [cache[text_hash(s.text)] for s in segs],
+        )
 
     full = evaluate(splits["train"] + splits["test"])
     if abs(full["macro_f1"] - recorded["macro_f1"]) > 1e-4:

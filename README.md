@@ -37,6 +37,11 @@ is published.
   policies, scored once after the prompt was chosen on 15 separate ones. Published
   OPP-115 results use trained models and other setups, so this is not a like-for-like
   comparison.
+- Fine-tuned on 65 OPP-115 policies, a 149M-parameter encoder (ModernBERT-base, ONNX on
+  the CPU) reaches macro F1 0.782 on 35 held-out policies against 0.663 for the prompted
+  model on the same policies, at 43 ms per section instead of 1.8 s. Tripwire's gate calls
+  it IMPROVED (+0.119, 90% interval +0.090 to +0.149). TF-IDF, ModernBERT and QLoRA
+  Qwen2.5 1.5B/3B are compared in [finetune/](finetune/README.md).
 - The DPDP fields have no measured accuracy yet: that needs the hand labels.
 
 ## Install

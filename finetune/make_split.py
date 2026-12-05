@@ -39,8 +39,10 @@ def main() -> None:
         "seed": SEED,
         "rule": "opp115.split (seed 115) gives dev/held; held shuffled with seed, first 65 train",
         "policies": {"dev": dev, "train": train, "test": test},
-        "segments": {k: len(segments(policies, v)) for k, v in
-                     {"dev": dev, "train": train, "test": test}.items()},
+        "segments": {
+            k: len(segments(policies, v))
+            for k, v in {"dev": dev, "train": train, "test": test}.items()
+        },
         "test_support": support(test),
     }
     SPLITS.write_text(json.dumps(out, indent=2))

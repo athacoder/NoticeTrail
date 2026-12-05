@@ -79,7 +79,15 @@ def main() -> None:
             lora_alpha=32,
             lora_dropout=0.05,
             task_type="SEQ_CLS",
-            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+            target_modules=[
+                "q_proj",
+                "k_proj",
+                "v_proj",
+                "o_proj",
+                "gate_proj",
+                "up_proj",
+                "down_proj",
+            ],
         ),
     )
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
@@ -91,8 +99,13 @@ def main() -> None:
     start = time.perf_counter()
     for _ in range(args.steps):
         batch = random.sample(data, args.batch)
-        enc = tok([t for t, _ in batch], truncation=True, max_length=args.max_len,
-                  padding=True, return_tensors="pt").to(0)
+        enc = tok(
+            [t for t, _ in batch],
+            truncation=True,
+            max_length=args.max_len,
+            padding=True,
+            return_tensors="pt",
+        ).to(0)
         labels = torch.tensor([y for _, y in batch], device=0)
         loss = model(**enc, labels=labels).loss
         loss.backward()

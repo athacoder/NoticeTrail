@@ -81,7 +81,10 @@ def policy_bootstrap(
 
 
 def to_sets(probs: np.ndarray, threshold: float) -> list[frozenset[str]]:
-    return [frozenset(c for c, p in zip(CATEGORIES, row) if p >= threshold) for row in probs]
+    return [
+        frozenset(c for c, p in zip(CATEGORIES, row, strict=True) if p >= threshold)
+        for row in probs
+    ]
 
 
 def best_threshold(gold: list[frozenset[str]], probs: np.ndarray) -> tuple[float, float]:

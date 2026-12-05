@@ -121,6 +121,33 @@ calls were made.
   5 December 2026 against both repositories' code).
 - Exported ONNX files and the retrained weights are in `models/` (git-ignored).
 
+## Gate (5 December 2026)
+
+`gate.py` runs Tripwire's non-inferiority verdict (margin 0.03, alpha 0.05 per side) on the
+macro F1 difference against the prompted gemma3:4b, with policies resampled in pairs
+(10,000 draws). The rule, the margin and the candidate were written into the script before
+its first run. Each category is also tested, with Tripwire's Benjamini–Hochberg
+adjustment; a category that is significantly worse would block.
+
+| Candidate | Δ macro F1 | 90% interval | Verdict | Blocking categories |
+|---|---|---|---|---|
+| ModernBERT-base, ONNX fp32, CPU | +0.119 | +0.090 to +0.149 | IMPROVED | none |
+| Qwen2.5-1.5B QLoRA, NF4 + adapter, GPU | +0.130 | +0.095 to +0.165 | IMPROVED | none |
+
+- Both improve on every category except Do Not Track (12 segments), where neither
+  difference is significant (+0.04 and −0.02). The largest gain is Third Party
+  Sharing/Collection (+0.28 and +0.30).
+- Adopted: the ONNX encoder becomes Noticetrail's section classifier of record. It was
+  chosen as the candidate before the gate on cost: no GPU, 43 ms per section, 573 MB.
+- What adoption changes today: the benchmark result. The weekly pipeline does not use
+  section categories (Group B extraction picks sections by keyword triggers), so no
+  weekly report changes. Routing extraction by category would be a separate change with
+  its own measurement.
+- Not gated yet: Indian policies. That needs the hand-labelled set (Phase 5).
+- Tripwire computes its interval with a BCa bootstrap over independent cases. Here the
+  case is a policy and the metric is a corpus-level macro F1, so the interval is a
+  percentile bootstrap over paired policy draws; the verdict rule is Tripwire's.
+
 ## Stack check (3 December 2026)
 
 `smoke_qlora.py` trains QLoRA adapters (4-bit NF4 base, LoRA rank 16 on every

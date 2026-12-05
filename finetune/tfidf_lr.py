@@ -11,11 +11,10 @@ from __future__ import annotations
 import json
 
 import numpy as np
+from common import CATEGORIES, RUNS, ZIP, best_threshold, load_splits, segments, summary, to_sets
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.multiclass import OneVsRestClassifier
-
-from common import CATEGORIES, RUNS, ZIP, best_threshold, load_splits, segments, summary, to_sets
 
 from noticetrail import opp115
 
@@ -48,8 +47,9 @@ def main() -> None:
         "method": "TF-IDF (1-2 grams) + one-vs-rest logistic regression",
         "chosen_on_dev": chosen,
         "dev_search": search,
-        "test": summary([s.policy for s in test], [s.labels for s in test],
-                        to_sets(probs, chosen["threshold"])),
+        "test": summary(
+            [s.policy for s in test], [s.labels for s in test], to_sets(probs, chosen["threshold"])
+        ),
     }
     RUNS.mkdir(exist_ok=True)
     (RUNS / "tfidf_lr.json").write_text(json.dumps(result, indent=2))

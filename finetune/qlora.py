@@ -22,6 +22,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from common import CATEGORIES, RUNS, ZIP, best_threshold, load_splits, segments, summary, to_sets
 from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 from transformers import (
     AutoModelForSequenceClassification,
@@ -29,8 +30,6 @@ from transformers import (
     BitsAndBytesConfig,
     get_linear_schedule_with_warmup,
 )
-
-from common import CATEGORIES, RUNS, ZIP, best_threshold, load_splits, segments, summary, to_sets
 
 from noticetrail import opp115
 
@@ -80,15 +79,28 @@ def main() -> None:
             lora_alpha=32,
             lora_dropout=0.05,
             task_type="SEQ_CLS",
-            target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+            target_modules=[
+                "q_proj",
+                "k_proj",
+                "v_proj",
+                "o_proj",
+                "gate_proj",
+                "up_proj",
+                "down_proj",
+            ],
         ),
     )
 
     def batches(segs: list[opp115.Segment], order: list[int], size: int):
         for i in range(0, len(order), size):
             part = [segs[j] for j in order[i : i + size]]
-            enc = tok([s.text for s in part], truncation=True, max_length=args.max_len,
-                      padding=True, return_tensors="pt").to(0)
+            enc = tok(
+                [s.text for s in part],
+                truncation=True,
+                max_length=args.max_len,
+                padding=True,
+                return_tensors="pt",
+            ).to(0)
             y = torch.tensor([[float(c in s.labels) for c in CATEGORIES] for s in part], device=0)
             yield enc, y
 
@@ -128,15 +140,20 @@ def main() -> None:
                 sched.step()
                 opt.zero_grad(set_to_none=True)
         threshold, f1 = best_threshold(dev_gold, predict(dev))
-        row = {"epoch": epoch, "train_loss": round(float(np.mean(losses)), 4),
-               "threshold": threshold, "dev_macro_f1": round(f1, 4),
-               "minutes": round((time.time() - start) / 60, 1)}
+        row = {
+            "epoch": epoch,
+            "train_loss": round(float(np.mean(losses)), 4),
+            "threshold": threshold,
+            "dev_macro_f1": round(f1, 4),
+            "minutes": round((time.time() - start) / 60, 1),
+        }
         history.append(row)
         print(row, flush=True)
         if best is None or f1 > best["dev_macro_f1"]:
             best = row
-            best_state = {k: v.detach().cpu().clone()
-                          for k, v in model.named_parameters() if v.requires_grad}
+            best_state = {
+                k: v.detach().cpu().clone() for k, v in model.named_parameters() if v.requires_grad
+            }
     train_minutes = (time.time() - start) / 60
 
     missing, unexpected = model.load_state_dict(best_state, strict=False)
@@ -147,16 +164,22 @@ def main() -> None:
     per_segment_ms = 1000 * (time.time() - start) / len(test)
     result = {
         "method": f"{args.model}, QLoRA (NF4, r 16, all projections) + classification head",
-        "settings": {"seed": SEED, "epochs": args.epochs, "batch": args.batch * args.accum,
-                     "lr": args.lr, "max_len": args.max_len},
+        "settings": {
+            "seed": SEED,
+            "epochs": args.epochs,
+            "batch": args.batch * args.accum,
+            "lr": args.lr,
+            "max_len": args.max_len,
+        },
         "trainable_params": sum(p.numel() for p in trainable),
         "chosen_on_dev": best,
         "dev_history": history,
         "train_minutes": round(train_minutes, 1),
         "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 2**30, 2),
         "test_ms_per_segment": round(per_segment_ms, 1),
-        "test": summary([s.policy for s in test], [s.labels for s in test],
-                        to_sets(probs, best["threshold"])),
+        "test": summary(
+            [s.policy for s in test], [s.labels for s in test], to_sets(probs, best["threshold"])
+        ),
     }
     RUNS.mkdir(exist_ok=True)
     (RUNS / f"qlora-{name}.json").write_text(json.dumps(result, indent=2))

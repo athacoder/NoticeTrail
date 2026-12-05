@@ -7,3 +7,4 @@ peft==0.22.0
 scikit-learn==1.9.1
 torch==2.14.1+cu130
 transformers==5.25.1
+tripwire-eval @ git+https://github.com/athacoder/tripwire@2ee84f3

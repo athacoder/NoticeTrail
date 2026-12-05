@@ -1,0 +1,114 @@
+{
+  "rule": {
+    "margin": 0.03,
+    "alpha": 0.05,
+    "bootstrap": 10000,
+    "unit": "policy"
+  },
+  "gates": {
+    "ModernBERT-base, ONNX fp32, CPU": {
+      "delta_macro_f1": 0.1187,
+      "interval_90": [
+        0.0898,
+        0.149
+      ],
+      "verdict": "IMPROVED",
+      "blocking_categories": [],
+      "adopt": true,
+      "categories": {
+        "First Party Collection/Use": {
+          "delta": 0.1209,
+          "p_adjusted": 0.0
+        },
+        "Third Party Sharing/Collection": {
+          "delta": 0.2817,
+          "p_adjusted": 0.0
+        },
+        "User Choice/Control": {
+          "delta": 0.1364,
+          "p_adjusted": 0.0
+        },
+        "User Access, Edit and Deletion": {
+          "delta": 0.0629,
+          "p_adjusted": 0.1463
+        },
+        "Data Retention": {
+          "delta": 0.0699,
+          "p_adjusted": 0.3227
+        },
+        "Data Security": {
+          "delta": 0.0867,
+          "p_adjusted": 0.0311
+        },
+        "Policy Change": {
+          "delta": 0.1199,
+          "p_adjusted": 0.0043
+        },
+        "Do Not Track": {
+          "delta": 0.0423,
+          "p_adjusted": 0.7342
+        },
+        "International and Specific Audiences": {
+          "delta": 0.1594,
+          "p_adjusted": 0.0
+        },
+        "Other": {
+          "delta": 0.1067,
+          "p_adjusted": 0.0
+        }
+      }
+    },
+    "Qwen2.5-1.5B QLoRA, NF4 + adapter, GPU": {
+      "delta_macro_f1": 0.1296,
+      "interval_90": [
+        0.0954,
+        0.1646
+      ],
+      "verdict": "IMPROVED",
+      "blocking_categories": [],
+      "adopt": true,
+      "categories": {
+        "First Party Collection/Use": {
+          "delta": 0.1463,
+          "p_adjusted": 0.0
+        },
+        "Third Party Sharing/Collection": {
+          "delta": 0.3016,
+          "p_adjusted": 0.0
+        },
+        "User Choice/Control": {
+          "delta": 0.1223,
+          "p_adjusted": 0.0
+        },
+        "User Access, Edit and Deletion": {
+          "delta": 0.0788,
+          "p_adjusted": 0.1569
+        },
+        "Data Retention": {
+          "delta": 0.1322,
+          "p_adjusted": 0.0023
+        },
+        "Data Security": {
+          "delta": 0.1539,
+          "p_adjusted": 0.0017
+        },
+        "Policy Change": {
+          "delta": 0.0822,
+          "p_adjusted": 0.0275
+        },
+        "Do Not Track": {
+          "delta": -0.0148,
+          "p_adjusted": 0.8918
+        },
+        "International and Specific Audiences": {
+          "delta": 0.1848,
+          "p_adjusted": 0.0
+        },
+        "Other": {
+          "delta": 0.1086,
+          "p_adjusted": 0.0
+        }
+      }
+    }
+  }
+}
