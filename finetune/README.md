@@ -1,9 +1,22 @@
 # Fine-tuning the section classifier
 
-Work in progress: does a small model fine-tuned on this laptop label policy sections
-better than the prompted gemma3:4b classifier (OPP-115 test macro F1 0.657)? Yes: every
-model trained on 65 policies beats it by a wide margin, from a TF-IDF classifier (0.736) to
-QLoRA-tuned Qwen2.5 (0.79–0.81). Tables below.
+Does a small model fine-tuned on this laptop label policy sections better than the
+prompted gemma3:4b classifier? On OPP-115, yes. Every model trained on 65 policies beats
+the prompted model's 0.663 test macro F1 (35 policies) by a wide margin. The scores run from
+a TF-IDF classifier at 0.736 to QLoRA-tuned Qwen2.5 at 0.79–0.81. The adopted model,
+ModernBERT-base exported to ONNX, scores 0.782 on a CPU in 43 ms per section; the prompted
+model takes 1.8 s. Against the prompted model it passes a paired non-inferiority gate as
+IMPROVED (+0.119 macro F1, 90% interval +0.090 to +0.149). Whether the gain carries over to
+Indian policies waits on the hand-labelled set (Phase 5, below).
+
+| Phase | Result |
+|---|---|
+| Baselines | TF-IDF + logistic regression 0.736; ModernBERT-base 0.779 |
+| QLoRA decoders | Qwen2.5-1.5B 0.788, Qwen2.5-3B 0.806; intervals overlap the encoder's |
+| Serving | ONNX fp32 CPU keeps accuracy at 42x the prompted model's speed; int8 costs 0.06 |
+| Gate | Encoder and 1.5B decoder both IMPROVED; encoder adopted on cost |
+| Distillation | Adding 1,388 machine-labelled Indian paragraphs leaves OPP-115 unchanged (0.778, 0.791 against 0.784) |
+| Indian set | 300 paragraphs drawn; waiting on human labels |
 
 The training stack lives in its own environment because of its size (CUDA PyTorch):
 
@@ -148,6 +161,38 @@ adjustment; a category that is significantly worse would block.
   case is a policy and the metric is a corpus-level macro F1, so the interval is a
   percentile bootstrap over paired policy draws; the verdict rule is Tripwire's.
 
+## Distillation on Indian paragraphs (Phase 4, 5 December 2026)
+
+Can unlabelled Indian text help? `distil_data.py` drew Indian paragraphs from the live
+snapshot, using the Phase 5 paragraph rule, at most 20 per policy. It skipped the 30 test
+set apps, every app sharing a policy group with them, and any paragraph whose text is in
+the test set. That left 1,388 paragraphs from 71 policies, short of the planned 2,000.
+The policies outside the test set ran out. `encoder.py --distil` adds them to the 65 OPP-115
+training policies, labelled in one of two ways:
+
+- **teacher**: qwen2.5:7b, prompted with Noticetrail's classifier (OPP-115 dev macro F1
+  0.631, level with gemma3:4b's 0.634; no failures, about 3 s per paragraph).
+- **self**: the adopted ONNX encoder at its dev threshold.
+
+The student is ModernBERT-base, not the best decoder as first planned: it is the adopted
+model and trains in 8 minutes instead of 33. Epoch and threshold were chosen on OPP-115
+dev; each was scored on the 35 test policies once.
+
+| Training data | Dev macro F1 | Test macro F1 | 95% interval | Without Do Not Track |
+|---|---|---|---|---|
+| OPP-115 only (adopted, retrained) | 0.754 | 0.784 | 0.761–0.803 | 0.776 |
+| + 1,388 teacher-labelled Indian paragraphs | 0.759 | 0.778 | 0.747–0.798 | 0.770 |
+| + 1,388 self-labelled Indian paragraphs | 0.753 | 0.791 | 0.755–0.816 | 0.790 |
+
+- On OPP-115 the three are level: differences under 0.01, intervals overlapping. The
+  extra paragraphs neither help nor hurt on US policies. That is what this table can show.
+  The question is Indian policies, and that waits on Phase 5.
+- The teacher labels 60% of paragraphs Other (826 of 1,388) and only 2 Do Not Track. The
+  encoder labels 58% Other, finds more First Party Collection (523 against 338), and
+  labels no Do Not Track at all. Indian policies rarely mention Do Not Track.
+- `score_indian.py` scores all three encoders and the 1.5B decoder on the Indian set,
+  once, when its labels are complete.
+
 ## Indian test set (Phase 5, in progress)
 
 Does the gain carry over to Indian policies, which none of the models saw? That needs
@@ -177,6 +222,15 @@ python finetune/label_indian.py agreement --first <initials> --second <other>
 The first labeller's labels are the gold standard. Agreement is Cohen's kappa per category
 on the 60 shared items. Labels are frozen before any model is scored on the set. These 30
 apps are kept out of the distillation data (Phase 4).
+
+When every paragraph has its first label, one run scores the prompted gemma3:4b, the three
+ModernBERT encoders and the Qwen2.5-1.5B decoder. Each model uses its OPP-115 dev
+threshold, and each gets the Phase 7 gate against the prompted model, now on Indian
+policies. The script refuses to run a second time:
+
+```bash
+python finetune/score_indian.py --labeller <initials>   # writes runs/indian.json
+```
 
 ## Stack check (3 December 2026)
 

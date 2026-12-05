@@ -1,0 +1,90 @@
+{
+  "method": "answerdotai/ModernBERT-base, full fine-tune",
+  "distil": {
+    "source": "self",
+    "paragraphs": 1388,
+    "label_counts": {
+      "First Party Collection/Use": 523,
+      "Third Party Sharing/Collection": 268,
+      "User Choice/Control": 188,
+      "User Access, Edit and Deletion": 70,
+      "Data Retention": 62,
+      "Data Security": 121,
+      "Policy Change": 41,
+      "Do Not Track": 0,
+      "International and Specific Audiences": 51,
+      "Other": 811
+    }
+  },
+  "settings": {
+    "seed": 0,
+    "epochs": 5,
+    "batch": 16,
+    "lr": 5e-05,
+    "max_len": 512
+  },
+  "chosen_on_dev": {
+    "epoch": 4,
+    "train_loss": 0.0162,
+    "threshold": 0.3,
+    "dev_macro_f1": 0.7525
+  },
+  "dev_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.266,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.6618
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1057,
+      "threshold": 0.3,
+      "dev_macro_f1": 0.7239
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0418,
+      "threshold": 0.2,
+      "dev_macro_f1": 0.7448
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0162,
+      "threshold": 0.3,
+      "dev_macro_f1": 0.7525
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0059,
+      "threshold": 0.2,
+      "dev_macro_f1": 0.7507
+    }
+  ],
+  "train_minutes": 8.1,
+  "peak_gpu_gb": 4.57,
+  "test_ms_per_segment": 7.4,
+  "segments_truncated": 0,
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.7912,
+    "ci95": [
+      0.7548,
+      0.8156
+    ],
+    "macro_f1_without_do_not_track": 0.7902,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.8247,
+      "Third Party Sharing/Collection": 0.8636,
+      "User Choice/Control": 0.7302,
+      "User Access, Edit and Deletion": 0.7662,
+      "Data Retention": 0.7395,
+      "Data Security": 0.7725,
+      "Policy Change": 0.781,
+      "Do Not Track": 0.8,
+      "International and Specific Audiences": 0.8824,
+      "Other": 0.7519
+    }
+  }
+}

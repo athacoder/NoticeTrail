@@ -1,0 +1,90 @@
+{
+  "method": "answerdotai/ModernBERT-base, full fine-tune",
+  "distil": {
+    "source": "teacher",
+    "paragraphs": 1388,
+    "label_counts": {
+      "First Party Collection/Use": 338,
+      "Third Party Sharing/Collection": 249,
+      "User Choice/Control": 134,
+      "User Access, Edit and Deletion": 130,
+      "Data Retention": 47,
+      "Data Security": 80,
+      "Policy Change": 25,
+      "Do Not Track": 2,
+      "International and Specific Audiences": 30,
+      "Other": 826
+    }
+  },
+  "settings": {
+    "seed": 0,
+    "epochs": 5,
+    "batch": 16,
+    "lr": 5e-05,
+    "max_len": 512
+  },
+  "chosen_on_dev": {
+    "epoch": 4,
+    "train_loss": 0.0183,
+    "threshold": 0.15,
+    "dev_macro_f1": 0.7588
+  },
+  "dev_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.275,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.645
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1304,
+      "threshold": 0.25,
+      "dev_macro_f1": 0.7264
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0561,
+      "threshold": 0.35,
+      "dev_macro_f1": 0.7563
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0183,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.7588
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0068,
+      "threshold": 0.15,
+      "dev_macro_f1": 0.7545
+    }
+  ],
+  "train_minutes": 8.1,
+  "peak_gpu_gb": 4.57,
+  "test_ms_per_segment": 7.3,
+  "segments_truncated": 0,
+  "test": {
+    "policies": 35,
+    "segments": 1102,
+    "macro_f1": 0.7782,
+    "ci95": [
+      0.7468,
+      0.7976
+    ],
+    "macro_f1_without_do_not_track": 0.7695,
+    "per_category_f1": {
+      "First Party Collection/Use": 0.8346,
+      "Third Party Sharing/Collection": 0.8589,
+      "User Choice/Control": 0.6933,
+      "User Access, Edit and Deletion": 0.7374,
+      "Data Retention": 0.6726,
+      "Data Security": 0.7353,
+      "Policy Change": 0.7593,
+      "Do Not Track": 0.8571,
+      "International and Specific Audiences": 0.9143,
+      "Other": 0.7196
+    }
+  }
+}

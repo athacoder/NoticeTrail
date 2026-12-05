@@ -34,3 +34,4 @@ finetune/models/
 # Copyrighted policy text shown to labellers
 data/labels/text/
 finetune/indian/text.jsonl
+finetune/indian/distil.jsonl

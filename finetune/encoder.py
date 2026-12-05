@@ -5,6 +5,13 @@ dev policies; the 35 test policies are scored once, with the chosen epoch's weig
 
     python finetune/encoder.py
     python finetune/encoder.py --save finetune/models/ModernBERT-base   # retrain and keep weights
+
+Phase 4 adds Indian paragraphs (`distil_data.py`) to the training set, labelled either by
+the qwen2.5:7b teacher or by the retrained encoder itself (self-training, at its dev
+threshold). The epoch and threshold are still chosen on OPP-115 dev: there is no Indian dev.
+
+    python finetune/encoder.py --distil teacher --save finetune/models/ModernBERT-base-teacher
+    python finetune/encoder.py --distil self --save finetune/models/ModernBERT-base-self
 """
 
 from __future__ import annotations
@@ -39,17 +46,39 @@ LR = 5e-5
 MAX_LEN = 512
 
 
+def distil_segments(source: str) -> list[opp115.Segment]:
+    from distil_data import DISTIL
+    from serve_eval import ENCODER, ONNX_DIR, onnx_classifier
+
+    rows = [json.loads(line) for line in DISTIL.read_text(encoding="utf-8").splitlines()]
+    if source == "teacher":
+        labels = [frozenset(d["teacher"]) for d in rows]
+    else:
+        retrain = json.loads((RUNS / "encoder-ModernBERT-base-retrain.json").read_text())
+        run = onnx_classifier(ONNX_DIR / "model.onnx", AutoTokenizer.from_pretrained(ENCODER))
+        labels = to_sets(
+            np.stack([run(d["text"]) for d in rows]), retrain["chosen_on_dev"]["threshold"]
+        )
+    return [
+        opp115.Segment(d["app_id"], i, d["text"], lab)
+        for i, (d, lab) in enumerate(zip(rows, labels, strict=True))
+    ]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--save", help="directory for the chosen epoch's weights (marks the run as a retrain)"
     )
+    ap.add_argument("--distil", choices=("teacher", "self"), help="add labelled Indian paragraphs")
     args = ap.parse_args()
     random.seed(SEED)
     torch.manual_seed(SEED)
     policies = opp115.load(ZIP)
     splits = load_splits()
     train, dev, test = (segments(policies, splits[k]) for k in ("train", "dev", "test"))
+    extra = distil_segments(args.distil) if args.distil else []
+    train += extra
     tok = AutoTokenizer.from_pretrained(MODEL)
     model = AutoModelForSequenceClassification.from_pretrained(
         MODEL, num_labels=len(CATEGORIES), problem_type="multi_label_classification"
@@ -126,6 +155,13 @@ def main() -> None:
     truncated = sum(len(tok(s.text)["input_ids"]) > MAX_LEN for s in train + dev + test)
     result = {
         "method": f"{MODEL}, full fine-tune",
+        "distil": {
+            "source": args.distil,
+            "paragraphs": len(extra),
+            "label_counts": {c: sum(c in s.labels for s in extra) for c in CATEGORIES},
+        }
+        if args.distil
+        else None,
         "settings": {
             "seed": SEED,
             "epochs": EPOCHS,
@@ -144,7 +180,7 @@ def main() -> None:
         ),
     }
     RUNS.mkdir(exist_ok=True)
-    suffix = "-retrain" if args.save else ""
+    suffix = f"-distil-{args.distil}" if args.distil else "-retrain" if args.save else ""
     (RUNS / f"encoder-ModernBERT-base{suffix}.json").write_text(json.dumps(result, indent=2))
     print(json.dumps({k: v for k, v in result.items() if k != "dev_history"}, indent=2))
 

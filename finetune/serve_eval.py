@@ -70,6 +70,20 @@ def onnx_classifier(path: Path, tok) -> Callable[[str], np.ndarray]:
     return run
 
 
+def encoder_classifier(path: Path) -> Callable[[str], np.ndarray]:
+    """A saved encoder classifier in PyTorch bf16, on the GPU."""
+    tok = AutoTokenizer.from_pretrained(path)
+    model = AutoModelForSequenceClassification.from_pretrained(path).to("cuda").eval()
+
+    @torch.no_grad()
+    def run(text: str) -> np.ndarray:
+        enc = tok(text, truncation=True, max_length=MAX_LEN, return_tensors="pt").to("cuda")
+        with torch.autocast("cuda", dtype=torch.bfloat16):
+            return torch.sigmoid(model(**enc).logits.float())[0].cpu().numpy()
+
+    return run
+
+
 def decoder_classifier() -> Callable[[str], np.ndarray]:
     """The Qwen2.5-1.5B classifier as trained: 4-bit NF4 base plus the LoRA adapter, on the GPU."""
     tok = AutoTokenizer.from_pretrained(DECODER_BASE)
@@ -130,15 +144,8 @@ def main() -> None:
         "chosen_on_dev"
     ]["threshold"]
     tok = AutoTokenizer.from_pretrained(ENCODER)
-    model = AutoModelForSequenceClassification.from_pretrained(ENCODER).to("cuda").eval()
-
-    @torch.no_grad()
-    def encoder_gpu(text: str) -> np.ndarray:
-        enc = tok(text, truncation=True, max_length=MAX_LEN, return_tensors="pt").to("cuda")
-        with torch.autocast("cuda", dtype=torch.bfloat16):
-            return torch.sigmoid(model(**enc).logits.float())[0].cpu().numpy()
-
     torch.cuda.reset_peak_memory_stats()
+    encoder_gpu = encoder_classifier(ENCODER)
     probs, ms = timed(texts, encoder_gpu)
     record(
         "ModernBERT-base, PyTorch bf16, GPU",
@@ -177,7 +184,7 @@ def main() -> None:
     for name, path in (("ONNX fp32", fp32), ("ONNX int8", int8)):
         probs, ms = timed(texts, onnx_classifier(path, tok))
         record(f"ModernBERT-base, {name}, CPU", probs, ms, enc_threshold, disk_mb=size_mb(path))
-    model = None  # frees the encoder before the decoder's peak memory is measured
+    encoder_gpu = None  # frees the encoder before the decoder's peak memory is measured
     torch.cuda.empty_cache()
 
     # Decoder as trained: 4-bit base plus adapter, on the GPU.
