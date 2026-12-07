@@ -210,13 +210,15 @@ characters joins the next, and one over 1,500 splits at sentence ends: the sampl
 is 374 characters.
 
 To label (only the paragraph and the category definitions are shown, never a model's
-answer; the definitions are the prompted classifier's):
+answer; the definitions are the prompted classifier's). Run from the repository root with
+the finetune environment, which has scikit-learn; `AS` and `XY` stand for the two
+labellers' initials:
 
 ```bash
-python finetune/label_indian.py next --labeller <initials>              # all 300; q to stop, resumes
-python finetune/label_indian.py next --labeller <other> --second        # second person, 60 items
-python finetune/label_indian.py fix --labeller <initials> --item <n>    # correct one label
-python finetune/label_indian.py agreement --first <initials> --second <other>
+finetune/.venv/Scripts/python finetune/label_indian.py next --labeller AS            # all 300; q to stop, resumes
+finetune/.venv/Scripts/python finetune/label_indian.py next --labeller XY --second   # second person, 60 items
+finetune/.venv/Scripts/python finetune/label_indian.py fix --labeller AS --item 17   # correct one label
+finetune/.venv/Scripts/python finetune/label_indian.py agreement --first AS --second XY
 ```
 
 The first labeller's labels are the gold standard. Agreement is Cohen's kappa per category
@@ -229,7 +231,7 @@ threshold, and each gets the Phase 7 gate against the prompted model, now on Ind
 policies. The script refuses to run a second time:
 
 ```bash
-python finetune/score_indian.py --labeller <initials>   # writes runs/indian.json
+finetune/.venv/Scripts/python finetune/score_indian.py --labeller AS   # writes runs/indian.json
 ```
 
 ## Stack check (3 December 2026)
