@@ -82,6 +82,14 @@ MIGRATIONS = [
         PRIMARY KEY (section_hash, fingerprint, field)
     );
     """,
+    """
+    CREATE TABLE embedding (
+        section_hash TEXT NOT NULL,
+        model TEXT NOT NULL,
+        vector BLOB NOT NULL,
+        PRIMARY KEY (section_hash, model)
+    );
+    """,
 ]
 
 

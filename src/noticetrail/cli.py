@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+import datetime as dt
 from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated, Any
 
 import typer
 
 from . import __version__, registry
+
+if TYPE_CHECKING:
+    from .ask import Desk
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help=__doc__)
 registry_app = typer.Typer(no_args_is_help=True, help="Check the app panel.")
@@ -124,6 +130,12 @@ def collect(
         if fetcher is not None:
             fetcher.close()
     typer.echo(f"run {run_id}: " + ", ".join(f"{k} {n}" for k, n in sorted(tally.items())))
+    # About 12 of 148 sites are unreachable in a normal run; over half means our own
+    # connection was down, and exit 0 would hide that from the scheduled task.
+    unreached = tally["network_error"] + tally["robots_unreachable"]
+    if unreached * 2 > len(apps):
+        typer.echo(f"error: {unreached} of {len(apps)} sites could not be reached", err=True)
+        raise typer.Exit(1)
 
 
 @app.command()
@@ -567,3 +579,146 @@ def parse(db: DbOpt = DATA / "noticetrail.db", raw: RawOpt = DATA / "raw") -> No
         f"parsed {s.parsed} (under {SHORT_TEXT} chars: {s.short}, failed: {s.failed}), "
         f"already parsed {s.skipped}"
     )
+
+
+ask_app = typer.Typer(no_args_is_help=True, help="Score search and answers on question sets.")
+app.add_typer(ask_app, name="exam")
+ASK = DATA / "ask"
+AnswererOpt = Annotated[str, typer.Option("--answerer", help="Ollama model that answers.")]
+CpuOpt = Annotated[bool, typer.Option("--cpu", help="Keep the models off the graphics card.")]
+SplitOpt = Annotated[str, typer.Option(help="dev or test. Settle everything on dev first.")]
+
+
+@contextmanager
+def _desk(
+    db: Path, path: Path, answerer: str, cpu: bool, day: str, second_look: bool = True
+) -> Iterator[Desk]:
+    """The database, the facts as the extractor recorded them, and the model."""
+    from .ask import Desk
+    from .db import connect
+    from .extract import fingerprint
+    from .facts import load, snapshots
+    from .llm import OllamaModel
+    from .search import history
+
+    apps = _load_panel(path)
+    conn = connect(db)
+    try:
+        seen = history(conn)
+        fp = fingerprint(OllamaModel("gemma3:4b").identity())
+        yield Desk(
+            conn,
+            apps,
+            seen,
+            load(conn, apps, snapshots(conn, seen, day, fp), fp),
+            # Only qwen3 thinks aloud, and that would come before the JSON.
+            OllamaModel(answerer, gpu=not cpu, think=False if "qwen3" in answerer else None),
+            second_look=second_look,
+        )
+    finally:
+        conn.close()
+
+
+@app.command()
+def ask(
+    question: str,
+    as_of: Annotated[str, typer.Option(help="Read the policy as it stood on this day.")] = "",
+    answerer: AnswererOpt = "qwen3:4b",
+    cpu: CpuOpt = False,
+    path: RegistryOpt = DATA / "registry" / "apps.csv",
+    db: DbOpt = DATA / "noticetrail.db",
+) -> None:
+    """Answer a question from one app's policy, with its quote, or from the table of facts."""
+    day = as_of or dt.date.today().isoformat()
+    try:
+        dt.date.fromisoformat(day)
+    except ValueError:
+        typer.echo("error: --as-of must be a date like 2025-12-31", err=True)
+        raise typer.Exit(1) from None
+    with _desk(db, path, answerer, cpu, day) as desk:
+        a = desk.ask(question, day)
+    if a.table is not None:
+        typer.echo(f"{', '.join(a.table.columns)}\n{a.text}")
+    else:
+        typer.echo(a.text or f"No answer. {a.refused}")
+    for q in a.quotes:
+        typer.echo(f'\n  "{q.text}"\n  {q.heading or "(no heading)"} [{q.section_hash[:12]}]')
+    if a.seen_on:
+        typer.echo(f"  {a.app_id}, policy seen on {a.seen_on}")
+    if a.sql:
+        typer.echo(f"\nSQL: {a.sql}")
+        typer.echo("Facts were read out of the policies by a small model; some are wrong.")
+
+
+@app.command()
+def serve(
+    cpu: CpuOpt = False,
+    path: RegistryOpt = DATA / "registry" / "apps.csv",
+    db: DbOpt = DATA / "noticetrail.db",
+) -> None:
+    """Offer the policies and the facts to an assistant as two read-only tools (MCP, stdio)."""
+    from .server import build
+
+    with _desk(db, path, "gemma3:4b", cpu, dt.date.today().isoformat()) as desk:
+        build(desk).run()
+
+
+@ask_app.command("search")
+def exam_search(
+    split: SplitOpt = "dev",
+    cpu: CpuOpt = False,
+    path: RegistryOpt = DATA / "registry" / "apps.csv",
+    db: DbOpt = DATA / "noticetrail.db",
+) -> None:
+    """How often the section with the answer is among the first k found."""
+    from .recall import measure, read_questions
+    from .search import ollama_embedder
+
+    asked = [q for q in read_questions(ASK / "questions.csv") if q.split == split]
+    with _desk(db, path, "gemma3:4b", cpu, dt.date.today().isoformat()) as desk:
+        rows = measure(desk.conn, desk.seen, asked, ollama_embedder(gpu=not cpu))
+    ks = list(rows[0].hits)
+    typer.echo(f"{rows[0].n} questions of {split}\n| where | ranked by | " + " | ".join(
+        f"top {k}" for k in ks) + " |\n|---|---|" + "---|" * len(ks))  # fmt: skip
+    for r in rows:
+        shares = " | ".join(f"{r.at(k):.0%}" for k in ks)
+        typer.echo(f"| {r.scope} | {r.method} | {shares} |")
+
+
+@ask_app.command("answers")
+def exam_answers(
+    kind: Annotated[str, typer.Argument(help="policy or facts")],
+    split: SplitOpt = "dev",
+    answerer: AnswererOpt = "qwen3:4b",
+    cpu: CpuOpt = False,
+    second_look: Annotated[bool, typer.Option(help="Ask whether the quote is enough.")] = True,
+    limit: Annotated[int, typer.Option(help="Only the first n questions.")] = 0,
+    path: RegistryOpt = DATA / "registry" / "apps.csv",
+    db: DbOpt = DATA / "noticetrail.db",
+) -> None:
+    """Answer every question of a set and grade the answers. Stops and goes on safely."""
+    from . import exam
+    from .recall import read_questions
+
+    if kind not in ("policy", "facts") or split not in ("dev", "test"):
+        typer.echo("error: use policy or facts, and dev or test", err=True)
+        raise typer.Exit(1)
+    # The counting answers hold for the facts as they stood on this day.
+    with _desk(db, path, answerer, cpu, "2026-11-17", second_look) as desk:
+        asked: list[Any]
+        if kind == "policy":
+            asked = [q for q in read_questions(ASK / "questions.csv") if q.split == split]
+            answer: Any = exam.policy_answerer(desk)
+        else:
+            asked = [q for q in exam.read_counting(ASK / "counting.csv") if q.split == split]
+            answer = exam.facts_answerer(desk.facts, desk.model)
+        look = "" if second_look or kind == "facts" else "-one-look"
+        out = ASK / "results" / f"{kind}-{split}-{answerer.replace(':', '_')}{look}.jsonl"
+        rows = exam.sit(
+            out,
+            asked[: limit or None],
+            answer,
+            exam.setup_of(desk.model, kind, desk.top, second_look),
+            lambda i, id, grade: typer.echo(f"{i}/{len(asked)} {id} {grade}", err=True),
+        )
+    typer.echo(exam.summary(rows))

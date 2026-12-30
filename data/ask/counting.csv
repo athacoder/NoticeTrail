@@ -1,0 +1,81 @@
+id,split,question,sql,author
+c001,dev,How many apps are in the panel?,SELECT COUNT(*) FROM apps,model-drafted
+c002,test,How many gaming apps do you follow?,SELECT COUNT(*) FROM apps WHERE sector = 'gaming',model-drafted
+c003,dev,How many different sectors are covered?,SELECT COUNT(DISTINCT sector) FROM apps,model-drafted
+c004,dev,How many apps are there in each sector?,"SELECT sector, COUNT(*) FROM apps GROUP BY sector",model-drafted
+c005,test,List the insurance apps.,SELECT name FROM apps WHERE sector = 'insurance',model-drafted
+c006,test,Which company runs Zepto?,SELECT company FROM apps WHERE name = 'Zepto',model-drafted
+c007,dev,Which sector is Groww in?,SELECT sector FROM apps WHERE name = 'Groww',model-drafted
+c008,dev,How many apps have a current policy on record?,SELECT COUNT(*) FROM policies,model-drafted
+c009,dev,How many apps have a policy from before the Rules?,SELECT COUNT(*) FROM policies_before,model-drafted
+c010,dev,How many apps mention the DPDP Act today?,SELECT COUNT(*) FROM policies WHERE mentions_dpdp = 1,model-drafted
+c011,test,Which apps mention the DPDP Act now?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.mentions_dpdp = 1,model-drafted
+c012,test,How many apps named the DPDP Act before the Rules?,SELECT COUNT(*) FROM policies_before WHERE mentions_dpdp = 1,model-drafted
+c013,test,How many policies tell users they can nominate someone?,SELECT COUNT(*) FROM policies WHERE right_nomination = 1,model-drafted
+c014,test,Name the apps whose current policy gives a right to nominate.,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.right_nomination = 1,model-drafted
+c015,dev,How many apps point users to the Data Protection Board?,SELECT COUNT(*) FROM policies WHERE board_complaint = 1,model-drafted
+c016,dev,Which apps tell users about complaining to the Data Protection Board?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.board_complaint = 1,model-drafted
+c017,dev,How many investing apps mention the Data Protection Board?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'investing' AND p.board_complaint = 1,model-drafted
+c018,dev,How many apps name a grievance officer now?,SELECT COUNT(*) FROM policies WHERE grievance_officer = 1,model-drafted
+c019,dev,How many apps do not name a grievance officer now?,SELECT COUNT(*) FROM policies WHERE grievance_officer = 0,model-drafted
+c020,test,How many food and quick commerce apps name a grievance officer?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'food_quick_commerce' AND p.grievance_officer = 1,model-drafted
+c021,dev,How many policies say how many days a grievance takes?,SELECT COUNT(*) FROM policies WHERE grievance_days IS NOT NULL,model-drafted
+c022,dev,What is the average number of days promised for a grievance?,SELECT AVG(grievance_days) FROM policies,model-drafted
+c023,dev,What is the longest grievance period any app states?,SELECT MAX(grievance_days) FROM policies,model-drafted
+c024,test,Which app promises the shortest grievance period?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.grievance_days = (SELECT MIN(grievance_days) FROM policies),model-drafted
+c025,test,How many apps promise to settle a grievance within 15 days?,SELECT COUNT(*) FROM policies WHERE grievance_days <= 15,model-drafted
+c026,dev,Which apps give themselves 30 days for a grievance?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.grievance_days = 30,model-drafted
+c027,test,How many apps say how long they keep data?,SELECT COUNT(*) FROM policies WHERE retention_stated = 1,model-drafted
+c028,dev,Which payments apps do not say how long they keep data?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'payments' AND p.retention_stated = 0,model-drafted
+c029,test,How many policies have a rule about children?,SELECT COUNT(*) FROM policies WHERE children = 1,model-drafted
+c030,test,How many gaming apps have a rule about children?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'gaming' AND p.children = 1,model-drafted
+c031,test,Which education apps say nothing about children?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'education' AND p.children = 0,model-drafted
+c032,dev,How many apps say data may leave India?,SELECT COUNT(*) FROM policies WHERE cross_border = 1,model-drafted
+c033,dev,How many health apps say data may be sent abroad?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'health_pharmacy' AND p.cross_border = 1,model-drafted
+c034,test,Which banking and lending apps say data may go outside India?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'banking_lending' AND p.cross_border = 1,model-drafted
+c035,dev,How many apps mention a consent manager?,SELECT COUNT(*) FROM policies WHERE consent_manager = 1,model-drafted
+c036,dev,Which app mentions a consent manager?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.consent_manager = 1,model-drafted
+c037,test,How many apps explain how to withdraw consent?,SELECT COUNT(*) FROM policies WHERE withdraw_consent = 1,model-drafted
+c038,test,Which travel apps do not explain how to withdraw consent?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'travel_mobility' AND p.withdraw_consent = 0,model-drafted
+c039,dev,How many policies state when they were last updated?,SELECT COUNT(*) FROM policies WHERE last_updated = 1,model-drafted
+c040,test,How many apps give a right to correct or erase data?,SELECT COUNT(*) FROM policies WHERE right_correction_erasure = 1,model-drafted
+c041,dev,How many apps give a right of access?,SELECT COUNT(*) FROM policies WHERE right_access = 1,model-drafted
+c042,dev,How many apps give both a right of access and a right to erase?,SELECT COUNT(*) FROM policies WHERE right_access = 1 AND right_correction_erasure = 1,model-drafted
+c043,test,How many apps give a right to erase but no right of access?,SELECT COUNT(*) FROM policies WHERE right_correction_erasure = 1 AND right_access = 0,model-drafted
+c044,dev,How many apps name a contact person for privacy questions?,SELECT COUNT(*) FROM policies WHERE contact_person = 1,model-drafted
+c045,test,How many apps name neither a contact person nor a grievance officer?,SELECT COUNT(*) FROM policies WHERE contact_person = 0 AND grievance_officer = 0,model-drafted
+c046,test,Which apps name neither a contact person nor a grievance officer?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.contact_person = 0 AND p.grievance_officer = 0,model-drafted
+c047,dev,How many apps name both the DPDP Act and the Data Protection Board?,SELECT COUNT(*) FROM policies WHERE mentions_dpdp = 1 AND board_complaint = 1,model-drafted
+c048,test,Which apps mention the DPDP Act but not a right to nominate?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE p.mentions_dpdp = 1 AND p.right_nomination = 0,model-drafted
+c049,test,How many apps in each sector name a grievance officer?,"SELECT a.sector, COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE p.grievance_officer = 1 GROUP BY a.sector",model-drafted
+c050,test,How many apps in each sector have a rule about children?,"SELECT a.sector, COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE p.children = 1 GROUP BY a.sector",model-drafted
+c051,test,Which sector has the most apps that say data may leave India?,SELECT a.sector FROM policies p JOIN apps a USING (app_id) WHERE p.cross_border = 1 GROUP BY a.sector ORDER BY COUNT(*) DESC LIMIT 1,model-drafted
+c052,dev,What percentage of current policies name a grievance officer?,SELECT 100.0 * AVG(grievance_officer) FROM policies,model-drafted
+c053,dev,What percentage of current policies say how long data is kept?,SELECT 100.0 * AVG(retention_stated) FROM policies,model-drafted
+c054,test,How many apps added a mention of the DPDP Act since the Rules?,SELECT COUNT(*) FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.mentions_dpdp = 0 AND n.mentions_dpdp = 1,model-drafted
+c055,test,Which apps added a mention of the DPDP Act since the Rules?,SELECT a.name FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.mentions_dpdp = 0 AND n.mentions_dpdp = 1,model-drafted
+c056,test,Which apps added a right to nominate since the Rules?,SELECT a.name FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.right_nomination = 0 AND n.right_nomination = 1,model-drafted
+c057,test,How many apps added a rule about children since the Rules?,SELECT COUNT(*) FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.children = 0 AND n.children = 1,model-drafted
+c058,test,How many apps stopped naming a grievance officer after the Rules?,SELECT COUNT(*) FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.grievance_officer = 1 AND n.grievance_officer = 0,model-drafted
+c059,test,Which apps used to say data may leave India but no longer do?,SELECT a.name FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.cross_border = 1 AND n.cross_border = 0,model-drafted
+c060,test,How many apps have a policy both before the Rules and now?,SELECT COUNT(*) FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE 1 = 1,model-drafted
+c061,dev,Compare how many apps mention the Data Protection Board before and now.,"SELECT (SELECT SUM(board_complaint) FROM policies_before), (SELECT SUM(board_complaint) FROM policies)",model-drafted
+c062,dev,How many e-commerce apps name a grievance officer?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'ecommerce' AND p.grievance_officer = 1,model-drafted
+c063,test,How many e-commerce apps say data may leave India?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'ecommerce' AND p.cross_border = 1,model-drafted
+c064,test,How many jobs and services apps explain how to withdraw consent?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'jobs_services' AND p.withdraw_consent = 1,model-drafted
+c065,test,How many insurance apps mention the DPDP Act?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'insurance' AND p.mentions_dpdp = 1,model-drafted
+c066,test,Which insurance apps mention the DPDP Act?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'insurance' AND p.mentions_dpdp = 1,model-drafted
+c067,dev,Which social and content apps do not say how long they keep data?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'social_content' AND p.retention_stated = 0,model-drafted
+c068,dev,Which apps have no current policy on record?,SELECT name FROM apps WHERE app_id NOT IN (SELECT app_id FROM policies),model-drafted
+c069,dev,How many apps have no current policy on record?,SELECT COUNT(*) FROM apps WHERE app_id NOT IN (SELECT app_id FROM policies),model-drafted
+c070,dev,Which government apps are in the panel?,SELECT name FROM apps WHERE sector = 'government',model-drafted
+c071,test,How many investing apps give a right to correct or erase data?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'investing' AND p.right_correction_erasure = 1,model-drafted
+c072,test,How many payments apps name a contact person?,SELECT COUNT(*) FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'payments' AND p.contact_person = 1,model-drafted
+c073,test,Which gaming apps say data may leave India?,SELECT a.name FROM policies p JOIN apps a USING (app_id) WHERE a.sector = 'gaming' AND p.cross_border = 1,model-drafted
+c074,test,"How many current policies mention children, retention and withdrawal of consent all together?",SELECT COUNT(*) FROM policies WHERE children = 1 AND retention_stated = 1 AND withdraw_consent = 1,model-drafted
+c075,test,List the sectors where at least 8 apps say how long data is kept.,SELECT a.sector FROM policies p JOIN apps a USING (app_id) WHERE p.retention_stated = 1 GROUP BY a.sector HAVING COUNT(*) >= 8,model-drafted
+c076,test,Which three sectors have the most apps with a grievance officer?,"SELECT a.sector FROM policies p JOIN apps a USING (app_id) WHERE p.grievance_officer = 1 GROUP BY a.sector ORDER BY COUNT(*) DESC, a.sector LIMIT 3",model-drafted
+c077,test,How many apps promised a number of grievance days before the Rules?,SELECT COUNT(*) FROM policies_before WHERE grievance_days IS NOT NULL,model-drafted
+c078,test,How many apps that name the DPDP Act also state a last updated date?,SELECT COUNT(*) FROM policies WHERE mentions_dpdp = 1 AND last_updated = 1,model-drafted
+c079,test,How many apps does Tata run in the panel?,SELECT COUNT(*) FROM apps WHERE company LIKE '%Tata%',model-drafted
+c080,test,How many apps had no grievance officer before the Rules but have one now?,SELECT COUNT(*) FROM policies_before b JOIN policies n USING (app_id) JOIN apps a USING (app_id) WHERE b.grievance_officer = 0 AND n.grievance_officer = 1,model-drafted

@@ -10,6 +10,8 @@ from typing import Any, Protocol
 
 import httpx
 
+CPU_THREADS = 6  # leaves the rest of a laptop free
+
 
 @dataclass
 class Reply:
@@ -36,6 +38,8 @@ class OllamaModel:
     num_ctx: int = 8192
     seed: int = 0
     timeout: float = 600.0
+    gpu: bool = True
+    think: bool | None = None  # None leaves it to the model
     _client: httpx.Client = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
@@ -45,7 +49,8 @@ class OllamaModel:
     def options(self) -> dict[str, Any]:
         # Extraction is a measurement: greedy decoding with a fixed seed. Checked on Ollama
         # 0.40.6: three identical calls gave byte-identical output.
-        return {"temperature": 0, "seed": self.seed, "num_ctx": self.num_ctx}
+        base = {"temperature": 0, "seed": self.seed, "num_ctx": self.num_ctx}
+        return base if self.gpu else {**base, "num_gpu": 0, "num_thread": CPU_THREADS}
 
     def identity(self) -> str:
         for m in self._client.get("/api/tags").json().get("models", []):
@@ -58,6 +63,7 @@ class OllamaModel:
         r = self._client.post(
             "/api/chat",
             json={
+                **({} if self.think is None else {"think": self.think}),
                 "model": self.name,
                 "messages": [
                     {"role": "system", "content": system},

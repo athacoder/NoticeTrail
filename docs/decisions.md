@@ -101,3 +101,48 @@ A 200 response is not a policy. Paytm's guessed URL served the homepage. `notice
 status` marks a page as `policy` only when it has at least 1,500 characters and mentions
 "privacy" or "personal data/information" at least five times; anything else is
 `short_text` or `not_policy` and needs a look.
+
+## A quote can be real and still prove nothing (2026-12-28)
+
+The evidence check proves that a quote is in the policy, not that it supports the field.
+The extractor took "Bangalore Water Supply and Sewerage Board" as the Data Protection
+Board, and 7 of its 10 current apps with that field were wrong in this way. It also missed
+the DPDP Act in three policies that name it. Four fields need a name to appear, so
+`policy_fields` now asks for the name in the section, and naming the Act is decided by the
+words alone. The rule runs when sections are rolled up, so nothing is extracted again.
+Fields that need no name (retention, children, access) have no such check: their error
+rates still wait for the hand labels. `before-vs-now.md` was made
+before this fix and was wrong in its `board_complaint` and `mentions_dpdp` rows. It was made
+again on 2026-12-30, against the live fetch of 26 December. Reading the quotes behind its
+changes showed the same fault in the fields without a name check, so the report now says so
+above its table.
+
+## The database refuses, the model is only asked (2026-12-28)
+
+SQL written by a model runs against an in-memory copy of three small tables, in a database
+that holds nothing else. SQLite's authoriser allows plain reads of those three and a list
+of harmless functions; limits on steps, length and expression depth stop runaway queries.
+The SQL text is never inspected, because text can be disguised. The tests type hostile SQL
+straight in, and each layer was removed once to see that a test fails without it.
+
+## Current and old policies are separate tables (2026-12-28)
+
+With one table and a `snapshot` column, gemma3:4b left the condition out in 6 of its 9
+mistakes on the first 28 practice questions, and counted most apps twice. The prompt said
+plainly to use it. Two tables make the mistake impossible to write.
+
+## A section is found inside one policy, never across all of them (2026-12-28)
+
+A question names an app nearly always. Keyword search over that app's own policy finds the
+section in the first five for 91% of the practice questions, against 56% over every
+policy at once. Five sections drawn at random from the app's policy would score 51%, so
+the filter does most of the work and the ranking the rest.
+
+## Keywords alone, not merged with vectors (2026-12-29)
+
+The plan was to merge keyword and `nomic-embed-text` rankings. On the 45 practice
+questions, inside the right app's policy, keywords put the section first for 56%, vectors
+for 33% and the two merged for 40%. In the first five it is 91%, 80% and 91%. So answers
+use keywords alone, which also saves a second model. Two cautions: 45 questions cannot
+separate close methods, and the questions were written by someone looking at the section,
+which favours shared words. `noticetrail exam search` still compares all three.

@@ -30,6 +30,31 @@ is published.
 5. `bench-opp115` scores the section classifier against OPP-115's expert labels;
    `label` collects human labels for the DPDP fields and scores the extractor on them.
 
+## Asking questions
+
+```bash
+noticetrail ask "How do I take back my consent on Goibibo?"
+noticetrail ask "Does cult.fit use AI?" --as-of 2025-12-31
+noticetrail ask "Which apps added a right to nominate since the Rules?"
+```
+
+- A question that names one app is answered from that app's policy, as it stood on the
+  date asked about. Search picks five sections, a local model answers from one sentence,
+  a program checks that the sentence is really there, and the model is asked once more
+  whether the sentence is enough. If any of that fails, the answer is a refusal.
+- A question about many apps becomes one SQL query over three small tables of facts. The
+  answer comes with the SQL. The database, not the model, enforces what may run: reads of
+  those tables and nothing else, within limits on time and size. The tests type hostile
+  SQL straight in, with no model in between.
+- `noticetrail serve` offers both as read-only tools to an assistant, over the Model
+  Context Protocol (`pip install -e ".[mcp]"`).
+
+What this cannot do: a checked quote proves that the words are in the policy, not that the
+answer reads them rightly. Counts rest on facts a small model read out, and those have no
+measured accuracy yet. The questions in `data/ask/` were drafted by a model; each answer's
+quote was checked against the policy by a program, and no person has reviewed them yet.
+`noticetrail exam` scores search and answers on them.
+
 ## Measured so far
 
 - Section classifier (OPP-115's ten categories, gemma3:4b zero-shot, run locally):
@@ -53,7 +78,8 @@ noticetrail --help
 ```
 
 Requires Python 3.12 or newer, and [Ollama](https://ollama.com) with `gemma3:4b` for
-extraction. Tests use a mock model and recorded responses; they never touch the network.
+extraction and `qwen3:4b` for answers (`nomic-embed-text` only for `exam search`). Tests use
+a mock model and recorded responses; they never touch the network.
 
 ## Data
 

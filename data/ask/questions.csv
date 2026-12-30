@@ -1,0 +1,157 @@
+id,split,app_id,as_of,question,quote,expect,absent,author
+q001,dev,urbancompany,2026-11-17,Does Urban Company collect anything from the surveys or polls I take part in?,"enter a promotion, user poll, or online surveys",^yes,,model-drafted
+q002,test,goibibo,2026-11-17,How do I take back the consent I gave Goibibo?,You may withdraw your consent by sending an email to privacy@go-mmt.com,privacy@go-mmt\.com,,model-drafted
+q003,test,howzat,2026-11-17,Does Howzat keep recordings of my calls with its support team?,recorded telephonic conversations,^yes,,model-drafted
+q004,dev,cred,2026-11-17,Is CRED responsible for what the other websites it links to do with my data?,CRED holds no responsibility for their privacy practices,^no,,model-drafted
+q005,test,zerodha-kite,2026-11-17,On what legal grounds can Zerodha handle the data of customers in the EU?,We are permitted to process your personal data in compliance with Data Protection Legislation by relying on one or more of the following lawful grounds,agree|contract|legal obligation|consent,,model-drafted
+q006,test,kukufm,2026-11-17,Can I refuse to give Kuku FM my personal details?,Users can always refuse to supply Personal Information,^yes,,model-drafted
+q007,test,adda247,2026-11-17,How is the place where Adda247 keeps its database protected?,The database is stored on servers secured behind a firewall,firewall|password,,model-drafted
+q008,test,purplle,2026-11-17,How long do Purplle's service providers hold on to my data?,retain it only for the period specified in our contracts with them,contract,,model-drafted
+q009,dev,niva-bupa,2026-11-17,Which email address deals with privacy requests at Niva Bupa?,Privacy office Email Id - dpo@nivabupa.com,dpo@nivabupa\.com,,model-drafted
+q010,test,housing,2026-11-17,Could Housing.com hand over my messages if someone's life was in danger?,emergency involving immediate danger of death or serious physical injury to any person requires disclosure of communications,^yes,,model-drafted
+q011,dev,meesho,2026-11-17,Does Meesho's policy cover what linked outside websites do with my information?,We are not responsible for the content or privacy practices of other websites,^no,,model-drafted
+q012,test,au-bank,2026-11-17,Why does the AU 0101 app ask to send texts from my phone?,to ensure the SIM card in the phone & registered Phone number match,sim,,model-drafted
+q013,dev,easemytrip,2026-11-17,Why does EaseMyTrip want to use the storage on my phone?,to allow map data to be saved to User's phone's external storage,map,,model-drafted
+q014,dev,swiggy,2026-11-17,Whose cloud does Swiggy keep my data on?,store your data with the cloud platform of Amazon Web Services,amazon|aws,,model-drafted
+q015,test,greatlearning,2026-11-17,What happens on Great Learning if I turn cookies off?,"If you decide to decline cookies, please note that you may not be able to sign in",sign in|feature,,model-drafted
+q016,test,zee5,2026-11-17,Who is answerable for data collected by an outside app that I open through ZEE5?,under its own capacity as an independent data controller,third|the app,,model-drafted
+q017,dev,bigbasket,2026-11-17,Can I ask bigbasket to pass my data on to another company?,receive the Data you provided to us to transmit it to another company,^yes,,model-drafted
+q018,test,star-health,2026-11-17,Who speaks for Star Health before the Data Protection Board?,The DPO represents Star Health before the Data Protection Board of India,dpo|data protection officer,,model-drafted
+q019,test,icici-direct,2026-11-17,Does ICICIdirect pass my transaction history to credit bureaus?,all information related to your transaction history to our Affiliates,^yes,,model-drafted
+q020,test,digit,2026-11-17,Why does the Digit app need my location?,Identification of the user's location for providing location of the nearest cashless establishments,cashless|garage|hospital,,model-drafted
+q021,test,simplilearn,2026-11-17,Can a learner in the UK complain to a regulator about Simplilearn?,lodge a complaint with the relevant Supervisory Authority,^yes,,model-drafted
+q022,test,5paisa,2026-11-17,"Once I follow a link from 5paisa to another site, whose privacy policy applies?",governed by the privacy policy of the operator of the site you are visiting,operator|site you|other site|that site,,model-drafted
+q023,test,apna,2026-11-17,Does apna ask to use my microphone?,microphone permissions,^yes,,model-drafted
+q024,dev,magicbricks,2026-11-17,Does Magicbricks show information to advertisers?,may present Information to our advertisers and third parties,^yes,,model-drafted
+q025,dev,tata1mg,2026-11-17,Does Tata 1mg record how I tend to spend money?,spending pattern or trends,^yes,,model-drafted
+q026,test,healthifyme,2026-11-17,Would HealthifyMe hand over my data for a court case?,"such as a search warrant, court order, or subpoena",^yes,,model-drafted
+q027,test,ekacare,2026-11-17,Can Eka Care give my details to officials who want to check who I am?,enquiries by Government agencies for the purpose of verification of identity,^yes,,model-drafted
+q028,test,jiomart,2026-11-17,"If I take back my consent on JioMart, does that undo what was already done with my data?",will not affect the processing of Information based on your previous consent prior to the withdrawal,^no,,model-drafted
+q029,test,district,2026-11-17,When might District want to see a government ID?,we or the relevant Partner may also request information from a government-issued identity document,ticket|age|entry|refund|verif,,model-drafted
+q030,test,zupee,2026-11-17,Will Zupee use my details to send me marketing?,marketing and promotion of the Services or other products,^yes,,model-drafted
+q031,dev,licious,2026-11-17,What must I write in the subject line for Licious to remove my details?,with 'REMOVE' mentioned in the subject line,remove,,model-drafted
+q032,dev,bob-world,2026-11-17,"If I leave a comment on the bob World website, is that collected?",if you post a comment on our website,^yes,,model-drafted
+q033,dev,namma-yatri,2026-11-17,Who receives Namma Yatri's data so that payments can go through?,Payment processors and banking partners to facilitate payment transactions,payment|bank,,model-drafted
+q034,dev,unacademy,2026-11-17,"Will Unacademy make its privacy promises weaker for data it already holds, without warning?",will not materially change our policies and practices making them less protective,^no,,model-drafted
+q035,dev,hdfc-sky,2026-11-17,Where can HDFC Sky fetch my personal details from?,we may fetch or update your personal details from government agencies or regulated authorities,kyc|central registry|government,,model-drafted
+q036,dev,yatra,2026-11-17,Does Yatra delete my transaction records when my account is closed?,"Even after your account is terminated, we retain your transactional data",^no,,model-drafted
+q037,dev,redcliffe,2026-11-17,What does Redcliffe Labs use Firebase for?,evaluate the use of app and app crash reports,crash|use of (the )?app,,model-drafted
+q038,test,oyo,2026-11-17,Does OYO get my details from sites like Booking.com?,Booking.com and Expedia,^yes,,model-drafted
+q039,test,indmoney,2026-11-17,Can an AI assistant that I connect to INDmoney see my PAN or Aadhaar?,We do not disclose to such assistant any sensitive personal information,^no,,model-drafted
+q040,test,blinkit,2026-11-17,Does Blinkit vouch for the outside websites it links to?,We do not endorse or make any representations about third-party websites or services,^no,,model-drafted
+q041,dev,naukri,2026-11-17,For how long does Naukri hold on to my details?,will not be retained by IEIL any longer than it is necessary,necessary|purpose,,model-drafted
+q042,dev,inshorts,2026-11-17,Do I have to accept the privacy policy to read Inshorts?,is conditional upon Your approval of this Privacy Policy,^yes,,model-drafted
+q043,dev,flipkart,2026-11-17,Are the insights Flipkart gets from studying how I shop passed to its business partners?,"may be shared with our group companies, affiliates, related companies, business partners",^yes,,model-drafted
+q044,test,lybrate,2026-11-17,Where do I write if I want to take back my consent from Lybrate?,intimated to us in writing at hello@lybrate.com,hello@lybrate\.com,,model-drafted
+q045,test,upgrad,2026-11-17,Whom can I ask at upGrad about how my data is handled?,You can contact our DPO for more information,dpo|data protection officer,,model-drafted
+q046,test,netmeds,2026-11-17,Does Netmeds use my information for research?,internal analytical and research purposes,^yes,,model-drafted
+q047,test,acko,2026-11-17,Does Acko Tech itself sell insurance?,"Acko Tech does not solicit, distribute, sell or service insurance products",^no,,model-drafted
+q048,test,jupiter,2026-11-17,Does Jupiter collect my credit score?,Credit and Lending Information (e.g. credit score),^yes,,model-drafted
+q049,dev,insurancedekho,2026-11-17,What should I do if I don't accept InsuranceDekho's policy?,PLEASE DO NOT ACCESS / USE OUR PLATFORM,not (to )?(access|use|avail)|stop|avoid|refrain,,model-drafted
+q050,test,zomato,2026-11-17,Does Zomato control the cookies that social media services set?,We do not control the practices of such third parties,^no,,model-drafted
+q051,dev,bajaj-finserv,2026-11-17,When do changes to Bajaj Finserv's policy start to apply?,effective immediately after they are updated/posted,immediate|as soon as|once,,model-drafted
+q052,test,testbook,2026-11-17,What does Testbook send to Intercom?,"such as sign-up date and some personal information like your mobile number, email address",email|mobile|sign-up,,model-drafted
+q053,dev,physicswallah,2026-11-17,What does Physics Wallah do with my IP address?,We identify and use your IP address to help diagnose problems with our server,diagnos|server|administer,,model-drafted
+q054,dev,supermoney,2026-11-17,Does super.money promise that its security can never be broken?,no security system is impenetrable,^no,,model-drafted
+q055,test,josh,2026-11-17,Can Josh promote things to me based on other apps on my phone?,from other applications installed or used by You,^yes,,model-drafted
+q056,test,moneyview,2026-11-17,Can Moneyview send someone to my home to collect documents?,deployed to your address,^yes,,model-drafted
+q057,dev,snapdeal,2026-11-17,Is Snapdeal meant for children to use?,Our Services are not intended for children,^no,,model-drafted
+q058,dev,hdfc-bank,2026-11-17,What kinds of cookies does HDFC Bank use?,"Strictly Necessary, Performance, Functionality and Targeting",necessary,,model-drafted
+q059,test,dhan,2026-11-17,For how many years must Dhan's transaction logs be kept once I delete my account?,for a period of up to 5 years post the deletion of an account,\b5\b|five,,model-drafted
+q060,test,smallcase,2026-11-17,How quickly would smallcase tell me about a breach in its lending service?,within 6 hours of becoming aware,\b6\b|six,,model-drafted
+q061,test,bhim,2026-11-17,Does BHIM put cookies on my device?,may be stored and accessed from your device,^yes,,model-drafted
+q062,dev,tatacliq,2026-11-17,At which Mumbai address is Tata CLiQ's company registered?,"4th Floor, Empire Plaza 2, LBS Marg, Vikhroli West",vikhroli|empire plaza,,model-drafted
+q063,test,vedantu,2026-11-17,Does Vedantu work out roughly where I am?,determine your general geographic location,^yes,,model-drafted
+q064,dev,paytm,2026-11-17,Which city's courts settle a privacy dispute with Paytm?,exclusive jurisdiction of Courts of New Delhi,delhi,,model-drafted
+q065,dev,axis-mobile,2026-11-17,Will Axis Bank use my details to sell me other companies' products?,"shall not divulge any personal information collected from the customer, for cross selling",^no,,model-drafted
+q066,dev,lic,2026-11-17,Are emails that I send to LIC guaranteed to stay private?,cannot be guaranteed to be completely secure,^no,,model-drafted
+q067,test,icici-imobile,2026-11-17,How does ICICI Bank encrypt what I type into its site?,using SSL encryption (128 bit),ssl|128,,model-drafted
+q068,dev,cultfit,2026-11-17,What do I lose if I limit cookies in cult.fit?,may restrict you from accessing/utilizing some of our Mobile App's best features,feature,,model-drafted
+q069,test,shine,2026-11-17,Which email address does Shine.com give for general questions?,general queries to contactus@shine.com,contactus@shine\.com,,model-drafted
+q070,dev,pharmeasy,2026-11-17,Can a 16-year-old use PharmEasy alone?,available only to persons who can form a legally binding contract,^no,,model-drafted
+q071,test,redbus,2026-11-17,Do I have to answer redBus's surveys?,Participation in these surveys is entirely optional,^no,,model-drafted
+q072,dev,slice,2026-11-17,Do I accept slice's privacy policy just by using its services?,you agree to the terms of this Privacy Policy,^yes,,model-drafted
+q073,test,freshtohome,2026-11-17,Can I still use FreshToHome if I disagree with its privacy policy?,you will not be able to access any portion of our platform,^no,,model-drafted
+q074,test,ixigo,2026-11-17,Does ixigo ask a parent before it handles a child's data?,we will obtain verifiable parental consent wherever necessary,^yes,,model-drafted
+q075,dev,rummycircle,2026-11-17,Can RummyCircle share sensitive data to stop fraud?,for prevention of fraud,^yes,,model-drafted
+q076,dev,airtel-thanks,2026-11-17,Can Airtel send my data to an organisation in another country?,located in India or outside India,^yes,,model-drafted
+q077,test,pokerbaazi,2026-11-17,What happens to my data if PokerBaazi is bought by another company?,we are entitled to share personal and all other information gathered,share|transfer,,model-drafted
+q078,test,angelone,2026-11-17,Why does Angel One want my contacts?,Supporting contact-based features such as referral programs,refer,,model-drafted
+q079,dev,extramarks,2026-11-17,Who at Extramarks takes privacy complaints?,Chief Information Security Officer (Grievance Officer),grievance|chief information,,model-drafted
+q080,dev,kreditbee,2026-11-17,Does KreditBee say it follows the 2023 data protection law?,"Digital Personal Data Protection Act, 2023",^yes,,model-drafted
+q081,test,firstcry,2026-11-17,How do I stop getting FirstCry's emails?,unsubscribe instructions at the bottom of each email,unsubscribe,,model-drafted
+q082,dev,scaler,2026-11-17,Does Scaler let a machine alone take decisions that seriously affect me?,are not based solely on automated processing without appropriate human review,^no,,model-drafted
+q083,test,sonyliv,2026-11-17,Does SonyLIV take the blame if the payment gateway mishandles my card details?,SPN disclaims any and all liabilities in relation to your payment processing,^no,,model-drafted
+q084,test,gaana,2026-11-17,Is access to Gaana's servers protected by a password?,access to the servers is password-protected,^yes,,model-drafted
+q085,test,cleartrip,2026-11-17,"If the English and translated versions of Cleartrip's policy differ, which one counts?",the English version will take precedence,english,,model-drafted
+q086,test,classplus,2026-11-17,How do I get back information I gave Classplus?,shall send an email to the grievance officer and request for such withdrawal,grievance|email,,model-drafted
+q087,test,kotak811,2026-11-17,Does Kotak use customer information for statistics?,for the purpose of statistical analysis,^yes,,model-drafted
+q088,test,mamaearth,2026-11-17,Does Mamaearth let outside companies study how I use its site?,We use third-party analytics services to evaluate your use of the Platform,^yes,,model-drafted
+q089,test,medplus,2026-11-17,What can I do myself to protect my details on MedPlus?,"logging off after using a shared computer, choosing a robust password",password|log,,model-drafted
+q090,dev,quikr,2026-11-17,Can I stop Quikr from seeing the other apps on my phone?,You may choose not to grant access to such apps,^yes,,model-drafted
+q091,test,bajaj-general,2026-11-17,How many days after I register do Bajaj General's sales calls stop?,post 5 days from registration,\b5\b|five,,model-drafted
+q092,test,pocketfm,2026-11-17,Can listeners in Europe have Pocket FM erase their details?,erase your personal information,^yes,,model-drafted
+q093,test,mparivahan,2026-11-17,Do mParivahan's cookies stay on my computer after I leave?,they are deleted as soon as you leave our website,^no,,model-drafted
+q094,test,jiohotstar,2026-11-17,Does JioHotstar note which site I go to next?,which platform you next visit,^yes,,model-drafted
+q095,test,apna,2026-11-17,Is apna meant for people under 18?,not in any manner intended for children under the age of 18,^no,,model-drafted
+q096,test,indmoney,2026-11-17,Could the AI assistant I link to INDmoney handle my data abroad?,the information disclosed to that assistant's provider may be processed outside India,^yes,,model-drafted
+q097,dev,cultfit,2026-11-17,Does cult.fit use AI?,"We may use artificial intelligence, machine learning technologies and automated systems",^yes,,model-drafted
+q098,dev,bajaj-finserv,2026-11-17,Does Bajaj Finserv use face recognition in its branches?,facial recognition systems installed at BFL's branches,^yes,,model-drafted
+q099,dev,redcliffe,2026-11-17,How does Redcliffe Labs' AI face scan guess my heart rate?,estimate physiological indicators such as heart rate and blood pressure based on facial analysis,facial|face,,model-drafted
+q100,dev,supermoney,2026-11-17,In which country does super.money keep my data?,your personal data will be stored and processed in India,india,,model-drafted
+q101,test,housing,2026-11-17,How long does Housing.com keep my personal information?,We will retain Your Personal Information for as long as such retention is required under Applicable Laws,law,,model-drafted
+q102,dev,tata-aig,2026-11-17,Does Tata AIG use cookies?,We use cookies and similar tracking technologies on our website,^yes,,model-drafted
+q103,dev,supermoney,2025-12-31,Can super.money sell my details if the business is restructured?,may share or sell some or all of your personal information with another business entity,^yes,,model-drafted
+q104,dev,supermoney,2025-12-31,Does super.money mention the 2023 data protection law?,the Digital Personal Data Protection Act 2023,^yes,,model-drafted
+q105,test,icici-imobile,2025-12-31,Which email address reaches ICICI Bank's data protection officer?,idataprotection@icicibank.com,idataprotection@icicibank\.com,,model-drafted
+q106,test,apna,2025-12-31,Does apna sell my details to other companies?,"We do not sell, trade, or rent users personal identification information",^no,,model-drafted
+q107,test,5paisa,2025-12-31,Does 5paisa use artificial intelligence?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q108,dev,cultfit,2025-12-31,Does cult.fit use AI?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q109,test,indmoney,2025-12-31,Can an AI assistant that I connect to INDmoney see my PAN or Aadhaar?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q110,dev,redcliffe,2025-12-31,How does Redcliffe Labs' AI face scan guess my heart rate?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b|face scan,model-drafted
+q111,dev,bajaj-finserv,2025-12-31,Does Bajaj Finserv use face recognition in its branches?,,,facial|face recog|artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q112,dev,tata-aig,2025-12-31,Does Tata AIG use cookies?,,,cookie,model-drafted
+q113,test,housing,2025-12-31,How long does Housing.com keep my personal information?,,,retain|retention,model-drafted
+q114,dev,supermoney,2026-11-17,Can super.money sell my details if the business is restructured?,,,\bsell\b|\bsold\b|\bsale\b,model-drafted
+q115,dev,paytm,2026-11-17,Can I name someone to use my data rights on Paytm after I die?,,,nominat|legal heir|death,model-drafted
+q116,test,zomato,2026-11-17,Can I nominate a family member to handle my data on Zomato?,,,nominat,model-drafted
+q117,dev,cred,2026-11-17,Can I nominate someone to act for me on CRED if I become incapable?,,,nominat,model-drafted
+q118,dev,naukri,2026-11-17,Does Naukri let me choose a nominee for my data?,,,nominat,model-drafted
+q119,dev,swiggy,2026-11-17,Does Swiggy tell me how to complain to the Data Protection Board?,,,protection board,model-drafted
+q120,dev,flipkart,2026-11-17,Can I take a complaint about Flipkart to the Data Protection Board of India?,,,protection board,model-drafted
+q121,test,goibibo,2026-11-17,How do I reach the Data Protection Board about Goibibo?,,,protection board,model-drafted
+q122,test,adda247,2026-11-17,Does Adda247 follow the Digital Personal Data Protection Act?,,,digital personal data|dpdp,model-drafted
+q123,test,gaana,2026-11-17,Does Gaana mention India's 2023 data protection law?,,,digital personal data|dpdp,model-drafted
+q124,test,blinkit,2026-11-17,Does Blinkit name the Digital Personal Data Protection Rules?,,,digital personal data|dpdp,model-drafted
+q125,dev,snapdeal,2026-11-17,Does Snapdeal collect my fingerprints?,,,biometric|fingerprint,model-drafted
+q126,test,blinkit,2026-11-17,Does Blinkit scan my face?,,,biometric|facial|\bface\b,model-drafted
+q127,test,cleartrip,2026-11-17,Does Cleartrip store fingerprints or face scans?,,,biometric|fingerprint|facial,model-drafted
+q128,test,adda247,2026-11-17,Does Adda247 use my data to train AI models?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q129,dev,snapdeal,2026-11-17,Does Snapdeal train AI on my reviews?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q130,dev,naukri,2026-11-17,Is my CV used to train artificial intelligence at Naukri?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q131,dev,magicbricks,2026-11-17,Does Magicbricks use machine learning on my searches?,,,artificial intelligence|machine learning|\bai\b|\bmcp\b,model-drafted
+q132,dev,cred,2026-11-17,Does CRED read my text messages?,,,\bsms\b|text message,model-drafted
+q133,test,apna,2026-11-17,Does apna read the SMS messages on my phone?,,,\bsms\b|text message|messages,model-drafted
+q134,test,classplus,2026-11-17,Does Classplus read my SMS inbox?,,,\bsms\b|text message,model-drafted
+q135,test,5paisa,2026-11-17,Does 5paisa copy the phone book from my mobile?,,,contact list|phone ?book|address book|contacts,model-drafted
+q136,dev,bigbasket,2026-11-17,Does bigbasket upload my phone's contact list?,,,contact list|phone ?book|address book|contacts,model-drafted
+q137,test,adda247,2026-11-17,Does Adda247 send my data outside India?,,,outside (of )?(the territory of )?india|abroad|overseas|other countr|cross.?border|international,model-drafted
+q138,test,blinkit,2026-11-17,Is my Blinkit data kept in another country?,,,outside (of )?india|abroad|overseas|countr|cross.?border,model-drafted
+q139,dev,cred,2026-11-17,What is the lowest age for using CRED?,,,\bage\b|\b18\b|eighteen|minor|child,model-drafted
+q140,test,gaana,2026-11-17,From what age can someone use Gaana?,,,\b18\b|eighteen|minor|child,model-drafted
+q141,dev,easemytrip,2026-11-17,Does EaseMyTrip ask a parent before it collects a child's data?,,,parent|child|minor|guardian,model-drafted
+q142,test,vedantu,2026-11-17,After how many months does Vedantu erase old accounts?,,,month|retain,model-drafted
+q143,test,sonyliv,2026-11-17,How long does SonyLIV keep my viewing history?,,,retain|retention,model-drafted
+q144,test,jupiter,2026-11-17,How do I delete my Jupiter account?,,,delet|eras|deactivat|terminat|remov,model-drafted
+q145,test,icici-direct,2026-11-17,Can I have ICICIdirect delete my data?,,,delet|eras|destroy,model-drafted
+q146,dev,flipkart,2026-11-17,How soon does Flipkart tell me after a data breach?,,,breach|incident,model-drafted
+q147,test,goibibo,2026-11-17,Will Goibibo tell me if my data leaks?,,,breach|leak|incident,model-drafted
+q148,test,adda247,2026-11-17,How do I withdraw my consent from Adda247?,,,withdraw|revoke|opt.?out,model-drafted
+q149,dev,namma-yatri,2026-11-17,How do I withdraw my consent from Namma Yatri?,,,withdraw|revoke|opt.?out,model-drafted
+q150,dev,magicbricks,2026-11-17,What is the email of Magicbricks' data protection officer?,,,protection officer|\bdpo\b,model-drafted
+q151,test,adda247,2026-11-17,Who is Adda247's data protection officer?,,,protection officer|\bdpo\b,model-drafted
+q152,dev,cred,2026-11-17,Which cookies does CRED set?,,,cookie,model-drafted
+q153,dev,swiggy,2026-11-17,How much does Swiggy charge for delivery?,,,delivery (fee|charge),model-drafted
+q154,test,kukufm,2026-11-17,What does a Kuku FM subscription cost per month?,,,₹|\brs\b|\binr\b|price,model-drafted
+q155,test,redbus,2026-11-17,Is there a redBus app for smart watches?,,,watch,model-drafted
+q156,dev,ola,2026-11-17,How many drivers does Ola have?,,,number of drivers|drivers? partners? across|lakh|million,model-drafted
