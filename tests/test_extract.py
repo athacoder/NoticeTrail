@@ -161,3 +161,23 @@ def test_schema_lists_every_asked_field() -> None:
         "string",
         "null",
     ]
+
+
+def test_a_named_body_or_law_must_really_be_named(tmp_path: Path) -> None:
+    def eager(system: str, user: str, schema: dict[str, Any]) -> dict[str, Any]:
+        quote = user.split("Section text:\n")[1].split(".")[0]
+        return {f: {"present": True, "evidence": quote, "detail": None} for f in schema["required"]}
+
+    water = "Pay your bill to the Bangalore Water Supply and Sewerage Board here.\n" * 5
+    act = "We follow the Digital Personal Data Protection Act, 2023 in all that we do.\n" * 5
+    conn = connect(tmp_path / "t.db")
+    model = MockModel(eager)
+    fp = ex.fingerprint(model.identity())
+    vh = load_policy(conn, water)
+    ex.extract_pending(conn, model)
+    row = conn.execute("SELECT evidence_ok FROM field_value WHERE field = 'board_complaint'")
+    assert row.fetchone()[0] == 1
+    assert not ex.policy_fields(conn, vh, fp)["board_complaint"].present
+    # The Act is found in the words, even when the model says nothing.
+    found = ex.policy_fields(conn, load_policy(conn, act), "no such run")["mentions_dpdp"]
+    assert found.present and found.evidence.startswith("We follow the Digital")

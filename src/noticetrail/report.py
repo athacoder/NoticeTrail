@@ -126,6 +126,11 @@ def render(
         f"(`{model}`, fingerprint `{fp}`) and backed by verified quotes. They are not "
         "statements about compliance; the notice rules apply from 13 May 2027.",
         "",
+        "**A quote can be real and still not support its field.** The model has taken "
+        '"These Terms are governed by the laws of India" as data sent '
+        "abroad. So *Added* and *Dropped* point to passages worth reading; they are not "
+        "findings. Only `mentions_dpdp` is decided by the words themselves.",
+        "",
         "| Field | Before | After | Added | Dropped | p (exact McNemar) | q (BH) |"
         + (" Corrected after |" if any(r.corrected_after for r in rows) else ""),
         "|---|---|---|---|---|---|---|" + ("---|" if any(r.corrected_after for r in rows) else ""),

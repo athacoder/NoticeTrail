@@ -126,6 +126,16 @@ FIELDS: tuple[Field, ...] = (
 )
 FIELD_NAMES = tuple(f.name for f in FIELDS)
 
+# These facts need a name to appear. The quote check cannot see that: the model once gave a
+# water board, quoted correctly, as the Data Protection Board. Applied when sections are rolled
+# up, so stored output stays valid and the rule is not part of the fingerprint.
+NAMES = {
+    "mentions_dpdp": re.compile(r"digital\s+personal\s+data\s+protection|\bdpdp", re.I),
+    "board_complaint": re.compile(r"data\s+protection\s+board", re.I),
+    "right_nomination": re.compile(r"\bnominat", re.I),
+    "consent_manager": re.compile(r"consent\s+manager", re.I),
+}
+
 SYSTEM = """You read one section of a privacy policy and record observable facts.
 
 For each requested field:
@@ -338,18 +348,28 @@ def extract_pending(
 
 def policy_fields(conn: sqlite3.Connection, version_hash: str, fp: str) -> dict[str, FieldValue]:
     """Roll sections up to the policy: a field is present if any section states it with a
-    quote that passed the check. Detail and quote come from the first such section."""
+    quote that passed the check. Detail and quote come from the first such section.
+    Naming the Act is a matter of words, so the text decides it and the model is not asked."""
     out: dict[str, FieldValue] = {}
     rows = conn.execute(
-        """SELECT fv.* FROM section s
+        """SELECT fv.*, s.text FROM section s
            JOIN field_value fv ON fv.section_hash = s.section_hash AND fv.fingerprint = ?
            WHERE s.version_hash = ? AND fv.present AND fv.evidence_ok
            ORDER BY s.ord""",
         (fp, version_hash),
     ).fetchall()
     for r in rows:
-        if r["field"] not in out:
+        needed = NAMES.get(r["field"])
+        if r["field"] not in out and (needed is None or needed.search(r["text"])):
             out[r["field"]] = FieldValue(r["field"], True, r["detail"], r["evidence"], True)
+    out.pop("mentions_dpdp", None)
+    for (text,) in conn.execute(
+        "SELECT text FROM section WHERE version_hash = ? ORDER BY ord", (version_hash,)
+    ):
+        line = next((x for x in text.splitlines() if NAMES["mentions_dpdp"].search(x)), None)
+        if line is not None:
+            out["mentions_dpdp"] = FieldValue("mentions_dpdp", True, None, line.strip(), True)
+            break
     for name in FIELD_NAMES:
         out.setdefault(name, FieldValue(name, False, None, "", False))
     return out
