@@ -49,7 +49,12 @@ class PoliteClient:
     ) -> None:
         self.delay = delay
         self.client = client or httpx.Client(
-            headers={"User-Agent": USER_AGENT}, timeout=30.0, follow_redirects=True
+            headers={"User-Agent": USER_AGENT},
+            timeout=30.0,
+            follow_redirects=True,
+            # An IPv4 source address skips IPv6: on a network with broken IPv6, each of a
+            # host's IPv6 addresses costs a full connect timeout (26 Dec 2026 run).
+            transport=httpx.HTTPTransport(local_address="0.0.0.0"),
         )
         self._clock = clock
         self._sleep = sleep
